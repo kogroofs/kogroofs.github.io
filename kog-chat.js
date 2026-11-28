@@ -80,7 +80,9 @@
   ];
 
   var css = "" +
-    ".kc-btn{position:fixed;right:16px;bottom:20px;z-index:70;display:flex;align-items:center;gap:8px;padding:12px 16px;border:3px solid var(--yellow,#F2DE3A);border-radius:999px;background:var(--navy,#1F2A5C);color:#fff;font:800 1rem/1 Archivo,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}" +
+    ".kc-btn{position:fixed;right:16px;bottom:20px;z-index:70;display:flex;align-items:center;gap:8px;padding:12px 16px;border:3px solid var(--yellow,#F2DE3A);border-radius:999px;background:var(--navy,#1F2A5C);color:#fff;font:800 1rem/1 Archivo,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .2s,transform .2s,visibility .2s}" +
+    ".kc-btn[hidden]{display:none}" +
+    ".kc-btn.kc-away{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}" +
     ".kc-btn svg{width:20px;height:20px;flex:none}" +
     ".kc-btn:focus-visible,.kc-panel :focus-visible{outline:3px solid var(--yellow,#F2DE3A);outline-offset:2px}" +
     ".kc-panel{position:fixed;right:16px;bottom:20px;z-index:80;width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 40px));display:flex;flex-direction:column;background:#fff;color:var(--ink,#1C2133);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:hidden;font-family:Archivo,Arial,sans-serif}" +
@@ -253,6 +255,14 @@
       btn.setAttribute("aria-expanded", "false");
       btn.focus();
     }
+    // Step out of the way when the footer is on screen, so the button never covers footer links.
+    var foot = document.querySelector(".site-footer");
+    if (foot && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        btn.classList.toggle("kc-away", entries[0].isIntersecting);
+      }).observe(foot);
+    }
+
     btn.addEventListener("click", open);
     close.addEventListener("click", shut);
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
