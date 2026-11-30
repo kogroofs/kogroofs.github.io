@@ -82,7 +82,8 @@ JOB_CSS = """/* KOG jobs */
 .job-towns{margin:26px 0 0}
 /* end KOG jobs */
 """
-FOOT_LINK = '<a href="recent-jobs.html">Recent jobs</a>'
+FOOT_LINK = '<li><a href="recent-jobs.html">Recent jobs</a></li>'
+FOOT_LINK_ABS = '<li><a href="/recent-jobs.html">Recent jobs</a></li>'
 LLMS_LINE = ("- [Recent KOG Jobs](https://kogroofs.com/recent-jobs.html): Recent roofing jobs "
              "across Dallas-Fort Worth with photos from each roof: what KOG found and what it did. "
              "Posted with each homeowner's OK. Towns only, never addresses.")
@@ -452,14 +453,16 @@ def cmd_build(only_check=False):
         if 'class="foot-links"' not in old:
             continue
         new = old
-        has = FOOT_LINK in new
+        # the link sits in the footer's company list, right after "About KOG"
+        link = FOOT_LINK_ABS if 'href="/about.html"' in new else FOOT_LINK
+        has = FOOT_LINK in new or FOOT_LINK_ABS in new
         if public and not has:
-            new = re.sub(r'(<div class="foot-links">\s*<a href="/?about\.html">About</a>)',
-                         lambda m: m.group(1) + "\n" + FOOT_LINK, new, count=1)
-            if FOOT_LINK not in new:
-                new = new.replace('<div class="foot-links">', '<div class="foot-links">\n' + FOOT_LINK, 1)
+            new = re.sub(r'(<li><a href="/?about\.html">About KOG</a></li>)',
+                         lambda m: m.group(1) + link, new, count=1)
+            if link not in new:
+                new = new.replace('<ul class="foot-company">', '<ul class="foot-company">' + link, 1)
         elif not public and has:
-            new = new.replace("\n" + FOOT_LINK, "").replace(FOOT_LINK, "")
+            new = new.replace(FOOT_LINK, "").replace(FOOT_LINK_ABS, "")
         write_if_changed(path, old, new, changed)
 
     # sitemap.xml
