@@ -256,11 +256,22 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 @media (min-height:700px){.cut-fig{position:sticky;top:0;z-index:5}}
 .cut-fig svg{display:block;width:100%;max-width:430px;height:auto;margin:0 auto}
 .cut-cap{font-size:.9rem;color:var(--steel);text-align:center;margin:4px auto 0;max-width:46ch}
-.seg{display:flex;justify-content:center;margin:0 0 6px}
-.seg button{font:inherit;font-weight:800;font-stretch:110%;font-size:.95rem;line-height:1.1;padding:.6em .9em;border:2px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer}
+.seg{display:flex;justify-content:center;width:100%;max-width:430px;margin:0 auto 6px}
+.seg button{flex:1;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-stretch:110%;font-size:1rem;line-height:1.1;padding:.6em .8em;border:2px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer}
 .seg button+button{border-left:0}
 .seg button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
-.seg button[data-mode="fort"][aria-pressed="true"]{background:var(--yellow);color:var(--navy)}
+.seg button[data-mode="fort"][aria-pressed="true"]{background:#E8B800;color:var(--navy);border-color:var(--navy)}
+.seg .dot{width:13px;height:13px;border-radius:50%;background:#E8B800;border:2px solid var(--navy);flex:none}
+.seg-hint{font-size:.86rem;font-weight:700;color:var(--steel);text-align:center;margin:0 0 5px}
+@keyframes nudge{0%{box-shadow:0 0 0 0 rgba(232,184,0,.95)}70%{box-shadow:0 0 0 14px rgba(232,184,0,0)}100%{box-shadow:0 0 0 0 rgba(232,184,0,0)}}
+.seg button.nudge{animation:nudge 1.3s ease-out 3;position:relative;z-index:1}
+.cut-legend{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.88rem;color:var(--steel);margin:6px auto 0;text-align:center}
+.gold-key{display:inline-block;width:14px;height:14px;background:#E8B800;border:1px solid var(--navy);vertical-align:-2px;margin-right:4px}
+.ftag{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.92rem;font-weight:750;color:var(--navy);background:#FFF7CF;border:1px solid #E8B800;border-left:6px solid #E8B800;padding:.4em .7em;margin:.15em 0 .55em;cursor:pointer;text-align:left;line-height:1.3}
+.ftag:after{content:"→";font-weight:900}
+.cut.fort-on .ftag{background:#E8B800}
+svg.fort .ly[data-f] circle{fill:#E8B800}
+svg.fort .ly[data-f] .num{fill:var(--navy)}
 .layers{list-style:none;padding:0 !important;margin:10px 0 0;max-width:none}
 .article .layers>li{display:grid;grid-template-columns:2.4rem 1fr;gap:14px;padding:16px 10px 14px;border-top:1px solid var(--line);border-left:4px solid transparent;margin:0;cursor:pointer}
 .article .layers>li.on{background:var(--wash);border-left-color:var(--yellow)}
@@ -279,7 +290,7 @@ svg.fort .fx{display:inline}
 .lbl{font:650 13px "Archivo",Arial,sans-serif;fill:var(--navy)}
 .ly.on .lbl{font-weight:900}
 .num{font:900 12px "Archivo",Arial,sans-serif;fill:var(--white)}
-@media (prefers-reduced-motion:reduce){.ly{transition:none}}
+@media (prefers-reduced-motion:reduce){.ly{transition:none}.seg button.nudge{animation:none}}
 .vs{margin:16px 0 8px}
 .vs-row{border-top:1px solid var(--line);padding:14px 0}
 .vs-row:last-child{border-bottom:1px solid var(--line)}
@@ -375,11 +386,12 @@ svg.fort .fx{display:inline}
 </ul>
 
 <h2 id="shingle-layers">What's under a KOG shingle roof</h2>
-<p>Tap a layer, or just scroll, to see where it sits. Tap <b>FORTIFIED Roof</b> to see, in gold, what that standard changes.</p>
+<p>Scroll down the list and each layer lights up in the picture, or tap any layer. Then flip the switch to <b>FORTIFIED Roof</b>: everything that turns gold is what that standard changes. The layers it changes are also marked in gold in the list.</p>
 <div class="cut" id="cut-shingle">
 <div class="cut-fig">
-<div class="seg" role="group" aria-label="Show the roof as">
-<button type="button" data-mode="std" aria-pressed="true">KOG Standard</button><button type="button" data-mode="fort" aria-pressed="false">FORTIFIED Roof</button>
+<p class="seg-hint" id="seg-hint">Compare the roofs: tap a side</p>
+<div class="seg" role="group" aria-labelledby="seg-hint">
+<button type="button" data-mode="std" aria-pressed="true">KOG Standard</button><button type="button" data-mode="fort" aria-pressed="false"><span class="dot" aria-hidden="true"></span>FORTIFIED Roof</button>
 </div>
 <svg viewBox="0 0 400 303" role="img" aria-labelledby="cst csd" data-fort="1">
 <title id="cst">Layers of a KOG shingle roof</title><desc id="csd">An exploded view of a shingle roof from the deck up: deck, drip edge, leak barrier, underlayment, starter strip, shingles, flashing and pipe boots, and ventilation with ridge cap.</desc>
@@ -401,24 +413,24 @@ svg.fort .fx{display:inline}
 <path d="M0 0L10 5L0 10Z" fill="#1F2A5C"/></marker>
 </defs>
 <path d="M28 66V289M206 66V289M246 46V263" stroke="#c3c9d4" stroke-width="1" stroke-dasharray="2 4"/>
-<g class="ly" data-layer="deck"><g transform="translate(28 283) skewX(-63.435)"><rect class="face" x="0" y="-20" width="178" height="20" fill="url(#cswood)" stroke="#1F2A5C" stroke-width="1"/><path d="M59.3 -20V0M118.7 -20V0" stroke="#9c7440" stroke-width="1"/><g class="fx"><path d="M59.3 -20V0M118.7 -20V0M0 -10.0H178" stroke="#E8B800" stroke-width="4"/><circle cx="10" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="10" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="10" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="32" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="32" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="32" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="54" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="54" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="54" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="76" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="76" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="76" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="98" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="98" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="98" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="120" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="120" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="120" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="142" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="142" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="142" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="164" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="164" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="164" cy="-4" r="1.6" fill="#1F2A5C"/></g></g><rect x="28" y="283" width="178" height="6" fill="#a77f47" stroke="#1F2A5C" stroke-width="1"/><circle cx="14" cy="284" r="11" fill="#1F2A5C"/><text x="14" y="288.5" text-anchor="middle" class="num">1</text><text x="256" y="277.5" class="lbl">Deck</text></g>
-<g class="ly" data-layer="drip"><g transform="translate(28 252) skewX(-63.435)"><rect x="0" y="-20" width="178" height="20" fill="none" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="4 3"/><path class="face" d="M0 0H178V-6H6V-20H0Z" fill="url(#csmet)" stroke="#1F2A5C" stroke-width="1"/><g class="fx"><path d="M0 0H178V-10H10V-20H0Z" fill="none" stroke="#E8B800" stroke-width="3"/></g></g><circle cx="14" cy="253" r="11" fill="#1F2A5C"/><text x="14" y="257.5" text-anchor="middle" class="num">2</text><text x="256" y="246.5" class="lbl">Drip edge</text></g>
+<g class="ly" data-layer="deck" data-f="1"><g transform="translate(28 283) skewX(-63.435)"><rect class="face" x="0" y="-20" width="178" height="20" fill="url(#cswood)" stroke="#1F2A5C" stroke-width="1"/><path d="M59.3 -20V0M118.7 -20V0" stroke="#9c7440" stroke-width="1"/><g class="fx"><path d="M59.3 -20V0M118.7 -20V0M0 -10.0H178" stroke="#E8B800" stroke-width="4"/><circle cx="10" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="10" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="10" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="32" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="32" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="32" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="54" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="54" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="54" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="76" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="76" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="76" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="98" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="98" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="98" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="120" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="120" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="120" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="142" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="142" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="142" cy="-4" r="1.6" fill="#1F2A5C"/><circle cx="164" cy="-16" r="1.6" fill="#1F2A5C"/><circle cx="164" cy="-10" r="1.6" fill="#1F2A5C"/><circle cx="164" cy="-4" r="1.6" fill="#1F2A5C"/></g></g><rect x="28" y="283" width="178" height="6" fill="#a77f47" stroke="#1F2A5C" stroke-width="1"/><circle cx="14" cy="284" r="11" fill="#1F2A5C"/><text x="14" y="288.5" text-anchor="middle" class="num">1</text><text x="256" y="277.5" class="lbl">Deck</text></g>
+<g class="ly" data-layer="drip" data-f="1"><g transform="translate(28 252) skewX(-63.435)"><rect x="0" y="-20" width="178" height="20" fill="none" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="4 3"/><path class="face" d="M0 0H178V-6H6V-20H0Z" fill="url(#csmet)" stroke="#1F2A5C" stroke-width="1"/><g class="fx"><path d="M0 0H178V-10H10V-20H0Z" fill="none" stroke="#E8B800" stroke-width="3"/></g></g><circle cx="14" cy="253" r="11" fill="#1F2A5C"/><text x="14" y="257.5" text-anchor="middle" class="num">2</text><text x="256" y="246.5" class="lbl">Drip edge</text></g>
 <g class="ly" data-layer="ice"><g transform="translate(28 221) skewX(-63.435)"><rect x="0" y="-20" width="178" height="20" fill="none" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="4 3"/><path class="face" d="M99.7 0L121.0 0L142.4 -20L121.0 -20Z" fill="url(#csice)" stroke="#1F2A5C" stroke-width="1"/><rect class="face" x="32.0" y="-15" width="26" height="10" fill="url(#csice)" stroke="#1F2A5C" stroke-width="1"/></g><circle cx="14" cy="222" r="11" fill="#1F2A5C"/><text x="14" y="226.5" text-anchor="middle" class="num">3</text><text x="256" y="215.5" class="lbl">Leak barrier</text></g>
 <g class="ly" data-layer="under"><g transform="translate(28 190) skewX(-63.435)"><rect class="face" x="0" y="-20" width="178" height="20" fill="url(#csund)" stroke="#1F2A5C" stroke-width="1"/></g><rect x="28" y="190" width="178" height="6" fill="#c7ccd6" stroke="#1F2A5C" stroke-width="1"/><circle cx="14" cy="191" r="11" fill="#1F2A5C"/><text x="14" y="195.5" text-anchor="middle" class="num">4</text><text x="256" y="184.5" class="lbl">Underlayment</text></g>
-<g class="ly" data-layer="starter"><g transform="translate(28 159) skewX(-63.435)"><rect x="0" y="-20" width="178" height="20" fill="none" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="4 3"/><path class="face" d="M0 0H178V-7H8V-20H0Z" fill="#4b4f57" stroke="#1F2A5C" stroke-width="1"/><g class="fx"><path d="M0 0H178V-7H8V-20H0Z" fill="#E8B800" opacity=".85"/></g></g><circle cx="14" cy="160" r="11" fill="#1F2A5C"/><text x="14" y="164.5" text-anchor="middle" class="num">5</text><text x="256" y="153.5" class="lbl">Starter strip</text></g>
-<g class="ly" data-layer="shingle"><g transform="translate(28 128) skewX(-63.435)"><rect class="face" x="0" y="-20" width="178" height="20" fill="url(#csshg)" stroke="#1F2A5C" stroke-width="1"/><g class="fx"><rect x="0" y="-20" width="178" height="20" fill="none" stroke="#E8B800" stroke-width="4"/></g></g><rect x="28" y="128" width="178" height="6" fill="#2f333b" stroke="#1F2A5C" stroke-width="1"/><circle cx="14" cy="129" r="11" fill="#1F2A5C"/><text x="14" y="133.5" text-anchor="middle" class="num">6</text><text x="256" y="122.5" class="lbl">Shingles</text></g>
+<g class="ly" data-layer="starter" data-f="1"><g transform="translate(28 159) skewX(-63.435)"><rect x="0" y="-20" width="178" height="20" fill="none" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="4 3"/><path class="face" d="M0 0H178V-7H8V-20H0Z" fill="#4b4f57" stroke="#1F2A5C" stroke-width="1"/><g class="fx"><path d="M0 0H178V-7H8V-20H0Z" fill="#E8B800" opacity=".85"/></g></g><circle cx="14" cy="160" r="11" fill="#1F2A5C"/><text x="14" y="164.5" text-anchor="middle" class="num">5</text><text x="256" y="153.5" class="lbl">Starter strip</text></g>
+<g class="ly" data-layer="shingle" data-f="1"><g transform="translate(28 128) skewX(-63.435)"><rect class="face" x="0" y="-20" width="178" height="20" fill="url(#csshg)" stroke="#1F2A5C" stroke-width="1"/><g class="fx"><rect x="0" y="-20" width="178" height="20" fill="none" stroke="#E8B800" stroke-width="4"/></g></g><rect x="28" y="128" width="178" height="6" fill="#2f333b" stroke="#1F2A5C" stroke-width="1"/><circle cx="14" cy="129" r="11" fill="#1F2A5C"/><text x="14" y="133.5" text-anchor="middle" class="num">6</text><text x="256" y="122.5" class="lbl">Shingles</text></g>
 <g class="ly" data-layer="flash"><g transform="translate(28 97) skewX(-63.435)"><rect x="0" y="-20" width="178" height="20" fill="none" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="4 3"/><path class="face" d="M110.4 0L131.7 -20" stroke="url(#csmet)" stroke-width="6"/><rect class="face" x="32.0" y="-15" width="24" height="9" rx="2" fill="#2d2f33" stroke="#1F2A5C" stroke-width="1"/></g><circle cx="14" cy="98" r="11" fill="#1F2A5C"/><text x="14" y="102.5" text-anchor="middle" class="num">7</text><text x="256" y="91.5" class="lbl">Flashing &amp; boots</text></g>
 <g class="ly" data-layer="ridge"><g transform="translate(28 66) skewX(-63.435)"><rect x="0" y="-20" width="178" height="20" fill="none" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="4 3"/><rect class="face" x="0" y="-20" width="178" height="7" fill="#3c414b" stroke="#1F2A5C" stroke-width="1"/></g><circle cx="14" cy="67" r="11" fill="#1F2A5C"/><text x="14" y="71.5" text-anchor="middle" class="num">8</text><text x="256" y="60.5" class="lbl">Vents &amp; ridge cap</text><path d="M108 42v-16" stroke="#1F2A5C" stroke-width="2" marker-end="url(#csarr)"/><path d="M154 42v-16" stroke="#1F2A5C" stroke-width="2" marker-end="url(#csarr)"/><path d="M200 42v-16" stroke="#1F2A5C" stroke-width="2" marker-end="url(#csarr)"/></g>
 </svg>
-<p class="cut-cap">Built from the deck up. Number 1 goes on first.</p>
+<p class="cut-legend"><span>Number 1 goes on first.</span><span><span class="gold-key" aria-hidden="true"></span>Gold = what FORTIFIED changes.</span><a href="#fortified">Full comparison &darr;</a></p>
 </div>
 <ol class="layers">
-<li data-layer="deck"><span class="lnum" aria-hidden="true">1</span><div><h3>The deck</h3><p>The plywood or OSB the whole roof is nailed to. Shingles have to go on a solid deck.</p><p><b>What KOG does:</b> Full tear-off to the deck on every home. We check every sheet, and rotten or soft decking is replaced at $95 a sheet, priced in writing.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Will you tear off to the deck, and what do you charge per sheet of rotten decking?&rdquo;</p></div></li>
-<li data-layer="drip"><span class="lnum" aria-hidden="true">2</span><div><h3>Drip edge</h3><p>Metal edging that turns water off the roof and away from the wood trim. Code requires it at the eaves and rakes of shingle roofs.</p><p><b>What KOG does:</b> New drip edge at every eave and rake.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Is new drip edge in the price, or are you reusing the old one?&rdquo;</p></div></li>
+<li data-layer="deck"><span class="lnum" aria-hidden="true">1</span><div><h3>The deck</h3><button type="button" class="ftag" data-fort-layer="deck">FORTIFIED: deck renailed with ring-shank nails, seams sealed</button><p>The plywood or OSB the whole roof is nailed to. Shingles have to go on a solid deck.</p><p><b>What KOG does:</b> Full tear-off to the deck on every home. We check every sheet, and rotten or soft decking is replaced at $95 a sheet, priced in writing.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Will you tear off to the deck, and what do you charge per sheet of rotten decking?&rdquo;</p></div></li>
+<li data-layer="drip"><span class="lnum" aria-hidden="true">2</span><div><h3>Drip edge</h3><button type="button" class="ftag" data-fort-layer="drip">FORTIFIED: wider drip edge</button><p>Metal edging that turns water off the roof and away from the wood trim. Code requires it at the eaves and rakes of shingle roofs.</p><p><b>What KOG does:</b> New drip edge at every eave and rake.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Is new drip edge in the price, or are you reusing the old one?&rdquo;</p></div></li>
 <li data-layer="ice"><span class="lnum" aria-hidden="true">3</span><div><h3>Leak barrier (ice-and-water shield)</h3><p>A peel-and-stick membrane that seals itself around nails, used where water runs heaviest or the roof is broken by something.</p><p><b>What KOG does:</b> In every valley, and around everything that goes through the roof or meets a wall: chimneys, skylights, walls, and pipes.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Where does the leak barrier go on my roof?&rdquo;</p></div></li>
 <li data-layer="under"><span class="lnum" aria-hidden="true">4</span><div><h3>Synthetic underlayment</h3><p>The water-shedding layer over the rest of the deck. It's the backup if shingles are damaged or blow off.</p><p><b>What KOG does:</b> Synthetic underlayment over the whole deck. Low-slope sections, from 2:12 up to 4:12, get two layers, as code requires.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Felt or synthetic? And what do you do on the low-slope sections?&rdquo;</p></div></li>
-<li data-layer="starter"><span class="lnum" aria-hidden="true">5</span><div><h3>Starter strip</h3><p>The first row at the edges. Its sealant holds the edge of the first shingles down in the wind.</p><p><b>What KOG does:</b> Starter strip at the eaves and the rakes.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Do you put starter strip on the rakes too, or just the eaves?&rdquo;</p></div></li>
-<li data-layer="shingle"><span class="lnum" aria-hidden="true">6</span><div><h3>Shingles</h3><p>The roof you see. How they're nailed decides how well they stay on.</p><p><b>What KOG does:</b> Nailed to the manufacturer's high-wind pattern, following the printed instructions on the bundle. The starter, underlayment, leak barrier, shingles, ridge cap, and vents all come from one manufacturer, so the roof goes on as one system.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;How many nails per shingle, and is everything one brand?&rdquo;</p></div></li>
+<li data-layer="starter"><span class="lnum" aria-hidden="true">5</span><div><h3>Starter strip</h3><button type="button" class="ftag" data-fort-layer="starter">FORTIFIED: fully adhered starter strip</button><p>The first row at the edges. Its sealant holds the edge of the first shingles down in the wind.</p><p><b>What KOG does:</b> Starter strip at the eaves and the rakes.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Do you put starter strip on the rakes too, or just the eaves?&rdquo;</p></div></li>
+<li data-layer="shingle"><span class="lnum" aria-hidden="true">6</span><div><h3>Shingles</h3><button type="button" class="ftag" data-fort-layer="shingle">FORTIFIED: shingles with the highest wind ratings</button><p>The roof you see. How they're nailed decides how well they stay on.</p><p><b>What KOG does:</b> Nailed to the manufacturer's high-wind pattern, following the printed instructions on the bundle. The starter, underlayment, leak barrier, shingles, ridge cap, and vents all come from one manufacturer, so the roof goes on as one system.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;How many nails per shingle, and is everything one brand?&rdquo;</p></div></li>
 <li data-layer="flash"><span class="lnum" aria-hidden="true">7</span><div><h3>Flashing and pipe boots</h3><p>Metal and rubber pieces that seal the roof where it meets walls, chimneys, valleys, and pipes. Most leaks start here.</p><p><b>What KOG does:</b> New flashing at walls, chimneys, and valleys, and new pipe boots.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Does your price include new flashing and new pipe boots?&rdquo;</p></div></li>
 <li data-layer="ridge"><span class="lnum" aria-hidden="true">8</span><div><h3>Ventilation and ridge cap</h3><p>Soffit vents let cool air in low, exhaust vents let hot air out high, and the ridge cap seals the peak. A Texas attic that can't breathe cooks the roof from underneath.</p><p><b>What KOG does:</b> We check your attic's intake and exhaust first and recommend what it needs. Exhaust never outsizes intake, and we use one kind of exhaust per attic, as GAF advises. Ridge vent goes on where your attic needs it. Read <a href="attic-ventilation.html">why attic ventilation matters</a>.</p><p class="ask"><b>Ask any roofer:</b> &ldquo;Did you look in my attic before you priced the ventilation?&rdquo;</p></div></li>
 </ol>
@@ -570,13 +582,33 @@ svg.fort .fx{display:inline}
       Array.prototype.forEach.call(items, function (li) { io.observe(li); });
     }
     var seg = cut.querySelectorAll(".seg button");
+    function mode(fort) {
+      svg.classList.toggle("fort", fort);
+      cut.classList.toggle("fort-on", fort);
+      Array.prototype.forEach.call(seg, function (x) {
+        x.setAttribute("aria-pressed", (x.getAttribute("data-mode") === "fort") === fort ? "true" : "false");
+        x.classList.remove("nudge");
+      });
+    }
     Array.prototype.forEach.call(seg, function (b) {
-      b.addEventListener("click", function () {
-        var fort = b.getAttribute("data-mode") === "fort";
-        svg.classList.toggle("fort", fort);
-        Array.prototype.forEach.call(seg, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      b.addEventListener("click", function () { mode(b.getAttribute("data-mode") === "fort"); });
+    });
+    Array.prototype.forEach.call(cut.querySelectorAll(".ftag"), function (t) {
+      t.addEventListener("click", function (e) {
+        e.stopPropagation();
+        mode(true);
+        show(t.getAttribute("data-fort-layer"));
       });
     });
+    var fortBtn = cut.querySelector('.seg button[data-mode="fort"]');
+    if (fortBtn && "IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { fortBtn.classList.add("nudge"); seen.disconnect(); }
+        });
+      }, { threshold: 0.8 });
+      seen.observe(fortBtn);
+    }
   });
 })();
 </script>
