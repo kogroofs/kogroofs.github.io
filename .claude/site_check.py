@@ -76,6 +76,9 @@ for p in pages:
         bad(p, f"canonical should be {want}")
     if len(re.findall(r"<h1[\s>]", t)) != 1:
         bad(p, "needs exactly one <h1>")
+    h2s = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<h2[^>]*>(.*?)</h2>", t, re.S)]
+    for h in sorted(set(h for h in h2s if h2s.count(h) > 1)):
+        bad(p, f"same section heading appears more than once: {h}")
     if noindex:
         if p in lastmod:
             bad(p, "noindex but listed in sitemap.xml")
