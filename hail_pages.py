@@ -31,6 +31,10 @@ import hail_builder as hb
 PAGE = os.path.join(hb.ROOT, "hail-report.html")
 URL = hb.SITE + "/hail-report.html"
 BIZ_ID = hb.SITE + "/#business"
+# Google's Dataset rules want creator/publisher typed as Person or Organization on the page itself
+BIZ_ORG = {"@type": "Organization", "@id": BIZ_ID, "name": "KOG Roofing", "url": hb.SITE + "/"}
+# Matches the visible reuse line on the page (CC BY 4.0: free to use with a link back)
+LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 MONTHS_SHOWN = 12     # months listed on the page, newest first
 TOWNS_PER_DAY = 8     # towns named per storm day before "and N more"
 NOAA_URL = "https://www.ncei.noaa.gov/products/severe-weather-data-inventory"
@@ -217,8 +221,9 @@ def schema(today, start, modified):
                         f"{hb.TOWN_RADIUS:g} miles of a ZIP code center in the Dallas-Fort Worth towns KOG Roofing "
                         "serves, with the biggest estimated stone size for each town. Updated every morning."),
         "url": URL,
-        "creator": {"@id": BIZ_ID},
-        "publisher": {"@id": BIZ_ID},
+        "creator": BIZ_ORG,
+        "publisher": BIZ_ORG,
+        "license": LICENSE_URL,
         "isBasedOn": NOAA_URL,
         "temporalCoverage": f"{start.isoformat()}/{today.isoformat()}",
         "spatialCoverage": {
