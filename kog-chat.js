@@ -68,7 +68,7 @@
       a: ["Cash, check, credit and debit cards, Zelle, Bitcoin, and other cryptocurrency.",
           "Want to pay over time? You can check monthly payment options from several lenders through Acorn Finance. Checking your options won't affect your credit score.",
           "Paying for it yourself? With the KOG Straight Deal, the first 2 sheets of rotten decking are free and your first year of the Roof Care Plan is on us. Code KOG100 takes $100 off any job of $500 or more (not for work paid by an insurance claim)."],
-      links: [{ label: "Financing options", href: "roof-prices.html#financing" }, { label: "KOG Straight Deal", href: "straight-deal.html" }],
+      links: [{ label: "How financing works", href: "roof-financing.html" }, { label: "KOG Straight Deal", href: "straight-deal.html" }],
       ctas: [BOOK] },
     { id: "commercial", q: "I manage a commercial building",
       a: ["We repair, maintain, and replace TPO, EPDM, torch-down, and metal roofs on shops, warehouses, offices, and churches.",
