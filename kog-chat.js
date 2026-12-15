@@ -26,7 +26,7 @@
 
   var CALL = { label: "Call " + PHONE_SHOWN, href: "tel:" + PHONE, primary: true };
   var TEXT = { label: "Text us", href: SMS };
-  var BOOK = { label: "Request a free inspection", href: "free-inspection.html", primary: true };
+  var BOOK = { label: "Request an inspection", href: "free-inspection.html", primary: true };
 
   var TOPICS = [
     { id: "leak", q: "My roof is leaking right now",
@@ -38,7 +38,7 @@
     { id: "cost", q: "What will my roof cost?",
       a: ["KOG posts its prices. Leak repairs run $350 to $1,500. Architectural shingle roofs run $500 to $750 per square (100 square feet of roof), so a typical 20-square roof is about $10,000 to $15,000 before extras.",
           "Metal runs $645 to $860 per square for exposed-fastener panels and $995 to $1,325 for standing seam.",
-          "Every job starts with a free inspection, and you get a written price before any work starts."],
+          "Every job starts with a $125 inspection, and you get a written price before any work starts. Want a range first? Text us a photo for free."],
       links: [{ label: "Roof cost calculator", href: "roof-cost-calculator.html" }, { label: "All our prices", href: "roof-prices.html" }],
       ctas: [BOOK] },
     { id: "hail", q: "Did hail hit my house?",
@@ -52,15 +52,16 @@
       links: [{ label: "Will insurance pay after hail?", href: "hail-insurance-claim.html" }, { label: "Claim deadlines", href: "hail-claim-deadline.html" },
               { label: "What a claim will cost you", href: "roof-claim-calculator.html" }],
       ctas: [BOOK] },
-    { id: "free", q: "Is the inspection really free?",
-      a: ["Yes. You get a written report with photos of what we found, and an honest answer about whether your roof needs a repair, a replacement, or nothing at all.",
-          "Want your roof on record before hail season? KOG Storm Ready is a free check with dated photos kept on file."],
-      links: [{ label: "KOG Storm Ready", href: "storm-ready.html" }],
+    { id: "inspection", q: "What does an inspection cost?",
+      a: ["It's a $125 service fee. You get a written report with photos of what we found, and an honest answer about whether your roof needs a repair, a replacement, or nothing at all.",
+          "When you hire KOG for work you pay for yourself, the $125 comes off your bill. On an insurance claim it isn't credited, because Texas law doesn't let a contractor rebate a deductible.",
+          "Want more than one visit? The KOG Roof Care Plan is $199 a year and covers a yearly inspection, plus a roof check after 1-inch hail near your home."],
+      links: [{ label: "KOG Roof Care Plan", href: "roof-care-plan.html" }, { label: "KOG Storm Ready", href: "storm-ready.html" }],
       ctas: [BOOK] },
     { id: "letter", q: "I need my roof's condition in writing",
       a: ["A KOG roof certification letter is $175 for most homes. We check the roof and attic, any needed repairs are done first, then we certify in writing that the roof has no active leaks.",
           "If it leaks from normal wear in the next 2 years, we fix the leak at no charge. Storm damage isn't covered; that goes through your insurance company.",
-          "Only want your roof on record? KOG Storm Ready is a free check with dated photos kept on file."],
+          "Only want your roof on record? KOG Storm Ready is a $125 check with dated photos kept on file."],
       links: [{ label: "Roof certification letters", href: "roof-letter.html" }, { label: "KOG Storm Ready", href: "storm-ready.html" }],
       ctas: [{ label: "Request a roof letter", href: "free-inspection.html?need=letter", primary: true }] },
     { id: "area", q: "Do you serve my area?", zip: true },
