@@ -478,6 +478,9 @@ def report_text(d, rep):
         all_zips = sorted({z for t in rep["towns"] for z in t["zips"]})
         lines += ["**Every ZIP code hit** (copy this line into the KOG CRM: Send, then Hail hit):", "",
                   "```", ", ".join(all_zips), "```", ""]
+        lines += ["**For Google Ads** (copy this list into the storm campaign's locations, "
+                  "one ZIP code per line):", "",
+                  "```"] + all_zips + ["```", ""]
     if rep["ground"]:
         lines += ["**Hail reported on the ground** (National Weather Service storm reports):", ""]
         for g in rep["ground"][:40]:
