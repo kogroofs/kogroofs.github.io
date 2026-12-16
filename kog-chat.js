@@ -26,7 +26,7 @@
 
   var CALL = { label: "Call " + PHONE_SHOWN, href: "tel:" + PHONE, primary: true };
   var TEXT = { label: "Text us", href: SMS };
-  var BOOK = { label: "Request an inspection", href: "free-inspection.html", primary: true };
+  var BOOK = { label: "Get a free quote", href: "free-inspection.html", primary: true };
 
   var TOPICS = [
     { id: "leak", q: "My roof is leaking right now",
@@ -38,7 +38,7 @@
     { id: "cost", q: "What will my roof cost?",
       a: ["KOG posts its prices. Leak repairs run $350 to $1,500. Architectural shingle roofs run $500 to $750 per square (100 square feet of roof), so a typical 20-square roof is about $10,000 to $15,000 before extras.",
           "Metal runs $645 to $860 per square for exposed-fastener panels and $995 to $1,325 for standing seam.",
-          "Every job starts with a $125 inspection, and you get a written price before any work starts. Want a range first? Text us a photo for free."],
+          "If you need a price on a repair or a new roof, the visit is free, and you get your price in writing before any work starts. Want a range first? Text us a photo for free."],
       links: [{ label: "Roof cost calculator", href: "roof-cost-calculator.html" }, { label: "All our prices", href: "roof-prices.html" }],
       ctas: [BOOK] },
     { id: "hail", q: "Did hail hit my house?",
@@ -53,8 +53,8 @@
               { label: "What a claim will cost you", href: "roof-claim-calculator.html" }],
       ctas: [BOOK] },
     { id: "inspection", q: "What does an inspection cost?",
-      a: ["It's a $125 service fee. You get a written report with photos of what we found, and an honest answer about whether your roof needs a repair, a replacement, or nothing at all.",
-          "When you hire KOG for work you pay for yourself, the $125 comes off your bill. On an insurance claim it isn't credited, because Texas law doesn't let a contractor rebate a deductible.",
+      a: ["If you've got a leak, storm damage, or a roof that needs replacing, the visit is free. You get photos of what we found, a written price, and an honest answer about whether your roof needs a repair, a replacement, or nothing at all.",
+          "If you just want a checkup with a written report, it's a $125 service fee. When you hire KOG for work you pay for yourself, it comes off your bill. On an insurance claim it isn't credited, because Texas law doesn't let a contractor rebate a deductible.",
           "Want more than one visit? The KOG Roof Care Plan is $199 a year and covers a yearly inspection, plus a roof check after 1-inch hail near your home."],
       links: [{ label: "KOG Roof Care Plan", href: "roof-care-plan.html" }, { label: "KOG Storm Ready", href: "storm-ready.html" }],
       ctas: [BOOK] },
