@@ -295,6 +295,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .sheet img{display:block;width:100%;max-width:340px;height:auto;border:1px solid var(--line);box-shadow:0 8px 26px rgba(31,42,92,.16)}
 .sheet ul{margin:0}
 @media (min-width:640px){.sheet{grid-template-columns:280px 1fr;gap:34px;align-items:start}}
+.article-head .btn-yellow:hover{border-color:var(--white)}
+.article h2[id],.form-card{scroll-margin-top:18px}
 .pair{display:grid;gap:0 18px}
 @media (min-width:600px){.pair{grid-template-columns:1fr 1fr}}
 </style>
@@ -347,6 +349,10 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <p class="crumb"><a href="/#services">Services</a></p>
 <h1>Real estate agents: a free buyer sheet and fast roof answers</h1>
 <p class="updated">For agents across Dallas-Fort Worth</p>
+<div class="actions">
+<a class="btn btn-yellow" href="#request-form">Get the free sheet</a>
+<a class="btn btn-line" href="#before-closing">Roof help before closing</a>
+</div>
 </div>
 </div>
 <article class="article">
@@ -377,14 +383,17 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 </div>
 <p class="note" style="margin-top:1em">Your broker may want to see anything with your name on it before you hand it out.</p>
 
-<h2>When the roof comes up before closing</h2>
+<h2 id="before-closing">When the roof comes up before closing</h2>
 <ul class="prices">
 <li><span>You text us the roof photos from the inspection report, and we text back what it likely is and the price range</span><b>Free</b></li>
 <li><span>The seller needs a repair or a new roof: we come look, take photos, and put the price in writing</span><b>Free</b></li>
 <li><span>Your buyer wants the roof checked: a written report with photos</span><b>$125</b></li>
 <li><span><a href="roof-letter.html">Roof certification letter</a>, most homes</span><b>$175</b></li>
 </ul>
-<p style="margin-top:1em">Photos are the fastest way to start. <a href="sms:+18175502339?&amp;body=Hi%20KOG%20Roofing%2C%20I%27m%20a%20real%20estate%20agent.%20Here%20are%20roof%20photos%20from%20an%20inspection%20report.%20The%20address%20is%3A%20">Text them to (817) 550-2339</a>, 7 AM to 7 PM, Monday through Saturday, and you'll hear back within an hour.</p>
+<p style="margin-top:1em">Photos are the fastest way to start. Text them 7&nbsp;AM to 7&nbsp;PM, Monday through Saturday, and you'll hear back within an hour.</p>
+<div class="actions" style="margin:0 0 1.4em">
+<a class="btn btn-yellow" href="sms:+18175502339?&amp;body=Hi%20KOG%20Roofing%2C%20I%27m%20a%20real%20estate%20agent.%20Here%20are%20roof%20photos%20from%20an%20inspection%20report.%20The%20address%20is%3A%20">Text photos to (817) 550-2339</a>
+</div>
 <p>We need the owner's OK before we get on the roof. If KOG does the repair, you get photos of the finished work.</p>
 <p class="note">The lender or insurance company decides what it accepts. We can't promise a report or a letter will change anyone's decision.</p>
 
