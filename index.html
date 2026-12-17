@@ -403,6 +403,16 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .site-header.has-menu.open .nav{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .site-header.has-menu.open .nav a{padding:12px 0;border-top:1px solid var(--line)}
 }
+/* shorter home page */
+.prices{list-style:none;padding:0;margin:18px 0 14px;max-width:760px}
+.prices li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding:12px 0}
+.prices li:last-child{border-bottom:1px solid var(--line)}
+.prices b{color:var(--navy);font-stretch:110%;white-space:nowrap;text-align:right}
+#guides .guide-list li{padding:15px 0}
+#guides .guide-list a{font-size:1.12rem}
+.town-list{list-style:none;margin:20px 0 0;padding:0;max-width:none;display:flex;flex-wrap:wrap;gap:2px 18px}
+.town-list a{display:inline-block;padding:6px 0;font-weight:650}
+@media (max-width:759px){.section{padding-block:44px}.col li{padding:11px 0}.edge li{padding:13px 0;margin:0}.split{gap:30px}.steps li{padding:14px 0}}
 </style>
 </head>
 <body id="top">
@@ -420,7 +430,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <a href="hail-check.html">Hail check</a>
 <a href="free-inspection.html">Free quote</a>
 <a href="roof-prices.html">Prices</a>
-<a href="#guides">Guides</a>
+<a href="roof-guides.html">Guides</a>
 <a href="about.html">About</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -489,62 +499,18 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <section class="section" id="promise" aria-labelledby="promise-title">
 <div class="wrap">
 <h2 id="promise-title">One roofer, not five.</h2>
-<p class="lead">Lead sites often pass your request to several roofers at once, and your phone starts ringing. A request to KOG goes to KOG only. We never sell or share it.</p>
+<p class="lead">Lead sites often pass your request to several roofers at once. A request to KOG goes to KOG only. We never sell or share it.</p>
 <h3>The KOG Promise</h3>
 <ul class="edge">
-<li><strong>A free quote, with photos</strong><span>Got a leak, storm damage, or a roof that needs replacing? We'll come look for free, show you photos of what we found, and give you a written price. If you don't need a roof, we'll tell you. Just want a checkup with a written report? That's $125.</span></li>
+<li><strong>A free quote, with photos</strong><span>Got a leak, storm damage, or a roof that needs replacing? We'll come look for free. If you don't need a roof, we'll tell you.</span></li>
 <li><strong>Your price in writing before any work</strong><span>Scope, price, schedule, and warranty, spelled out before we start.</span></li>
 <li><strong>Nothing added without your OK</strong><span>Find rotten decking once the old roof is off? You see the photos and approve it first.</span></li>
 <li><strong>Five years on labor</strong><span>On roofs 4/12 and steeper, plus the manufacturer's material warranty. Low-slope roofs get one year.</span></li>
 </ul>
 <div class="photo-box">
-<p><strong>Not sure what you're looking at? Text a photo.</strong> Send a photo of the roof or the ceiling stain to (817) 550-2339. A KOG roofer texts back what it likely is and the price range, within an hour, 7 AM to 7 PM, Monday through Saturday. Texting us is free. So is the visit, if you need a price.</p>
-<div class="actions"><a class="btn btn-navy" href="sms:+18175502339?&amp;body=Hi%20KOG%20Roofing%2C%20here%27s%20a%20photo%20of%20my%20roof.%20My%20town%20is%3A%20">Text a photo</a><a class="btn btn-yellow" href="free-inspection.html#request-form">Pick a day for your free quote</a></div>
+<p><strong>Not sure what you're looking at? Text a photo.</strong> We text back what it likely is and the price range, within an hour, 7 AM to 7 PM, Monday through Saturday. It's free.</p>
+<div class="actions"><a class="btn btn-navy" href="sms:+18175502339?&amp;body=Hi%20KOG%20Roofing%2C%20here%27s%20a%20photo%20of%20my%20roof.%20My%20town%20is%3A%20">Text a photo</a></div>
 </div>
-</div>
-</section>
-
-<section class="section" id="services" aria-labelledby="services-title">
-<div class="wrap">
-<h2 id="services-title">What we roof</h2>
-<p class="lead">Commercial buildings are most of our work. Homes get the same care. Got a leak? See <a href="roof-repair.html">roof repair</a>.</p>
-<div class="split">
-<div class="col">
-<h3><a href="commercial-roofing.html">Commercial buildings</a></h3>
-<ul>
-<li><strong><a href="roof-repair.html">Leak repairs</a></strong><span>We find where the water is getting in, fix that, and show you photos.</span></li>
-<li><strong><a href="commercial-roofing.html">Flat roofs</a></strong><span>TPO, EPDM rubber, and torch-down modified bitumen, installed and repaired.</span></li>
-<li><strong><a href="metal-roofing.html">Metal roofs</a></strong><span>Standing seam and exposed-fastener panel roofs for shops, warehouses, and offices.</span></li>
-<li><strong><a href="fortified-roofing.html">FORTIFIED&trade; roofs</a></strong><span>Commercial and apartment roofs built to the IBHS FORTIFIED standards, so the building can earn a designation.</span></li>
-<li><strong>Roof surveys</strong><span>A written condition report with photos that a property manager can put in front of an owner.</span></li>
-<li><strong>Replacements and recovers</strong><span>Full tear-offs, or a recover where the existing roof is dry and code allows it.</span></li>
-</ul>
-</div>
-<div class="col">
-<h3>Homes</h3>
-<ul>
-<li><strong><a href="roof-repair.html">Leak and wind repairs</a></strong><span>Pipe boots, flashing, valleys, and missing shingles.</span></li>
-<li><strong><a href="roof-replacement.html">Shingle roof replacement</a></strong><span>Tear-off down to the deck, new underlayment, drip edge, and ventilation.</span></li>
-<li><strong><a href="metal-roofing.html">Metal roofs</a></strong><span>Standing seam and panel roofs built to last for decades.</span></li>
-<li><strong><a href="luxury-roofing.html">Luxury roofs</a></strong><span>Composite slate and shake, standing seam, stone-coated steel, and cedar for high-end homes.</span></li>
-<li><strong><a href="storm-damage.html#tarping">24-hour emergency tarping</a></strong><span>Storm opened up the roof? We cover it with tarps or synthetic underlayment to keep the water out, day or night.</span></li>
-<li><strong><a href="storm-damage.html">Storm damage inspections</a></strong><span>A written report with photos. You handle your claim with your insurance company; we don't act as your adjuster.</span></li>
-<li><strong><a href="gutters.html">Seamless gutters</a></strong><span>5- and 6-inch gutters for homes, 7-inch for commercial buildings. Installed with a new roof or on their own.</span></li>
-<li><strong>Siding</strong><span>Repaired or replaced, including storm damage.</span></li>
-<li><strong>Interior repairs after a leak</strong><span>Sheetrock, paint, and floors, fixed by the same company that fixed the roof.</span></li>
-<li><strong><a href="roof-letter.html">Roof condition reports and letters</a></strong><span>Renewing your insurance or selling a home? A written report on the roof's age and condition, with photos.</span></li>
-<li><strong><a href="roof-care-plan.html">KOG Roof Care Plan</a></strong><span>$199 a year: a yearly inspection, a roof check after big hail, priority emergency service, and 10% off repairs.</span></li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section section-wash truth" aria-labelledby="truth-title">
-<div class="wrap">
-<h2 id="truth-title">If a repair will fix it, we'll tell you.</h2>
-<p>Most leaks start in one place: a cracked pipe boot, a loose flashing, a worn valley. Fixing that costs a fraction of a new roof. We look for the cause first and quote the repair.</p>
-<p>When a roof really is worn out, we'll show you why with photos, so you can see it for yourself.</p>
 </div>
 </section>
 
@@ -629,112 +595,134 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 </div>
 </section>
 
-<section class="section" id="why" aria-labelledby="why-title">
+<section class="section" id="services" aria-labelledby="services-title">
 <div class="wrap">
-<h2 id="why-title">What you get with KOG</h2>
-<ul class="edge">
-<li><strong>The truth, in writing</strong><span>You get photos of what we found, and your price or your report in writing. If you don't need a roof, we'll tell you, and show you why.</span></li>
-<li><strong><a href="hail-check.html">Hail check and hail alerts</a></strong><span>Look up your address against NOAA radar hail records, and sign up for a heads-up when hail hits near you.</span></li>
-<li><strong>One call, roof to interior</strong><span>Roof, gutters, siding, and the sheetrock, paint, and floors inside after a leak. One company and one contract, instead of three.</span></li>
-<li><strong>Roof condition reports</strong><span>For insurance renewals and home sales: the roof's age and condition, documented with photos.</span></li>
-<li><strong>Safety first on commercial and industrial sites</strong><span>Our safety program comes from the oilfield: job safety analyses, safety meetings, inspections, and incident investigations. Plants and industrial sites get a roofer who already works that way.</span></li>
-<li><strong><a href="roof-prices.html">Prices in the open</a></strong><span>Most roofers won't post prices. We do, and our <a href="roof-cost-calculator.html">roof cost calculator</a> gives you a ballpark for your home in about a minute.</span></li>
-<li><strong><a href="roof-claim-calculator.html">Your real number before you sign</a></strong><span>Texas deductibles are a percentage of your home's value now, and older roofs get paid less. Our claim calculator shows your share of a hail claim, and at the inspection we'll go through it with your numbers.</span></li>
-<li><strong><a href="straight-deal.html">The Straight Deal on a new roof</a></strong><span>On roofs you pay for yourself: the first 2 sheets of rotten decking free, your first year of the Roof Care Plan free, and a labor warranty that keeps going up to 10 years. No surprise bills.</span></li>
-<li><strong>Pay with Bitcoin, or any way you like</strong><span>We accept Bitcoin and other cryptocurrency, plus cash, check, card, and Zelle.</span></li>
+<h2 id="services-title">What we roof</h2>
+<p class="lead">If a repair will fix it, we'll tell you. When a roof really is worn out, we'll show you why with photos.</p>
+<div class="split">
+<div class="col">
+<h3><a href="commercial-roofing.html">Commercial buildings</a></h3>
+<ul>
+<li><strong><a href="commercial-roofing.html">Flat roofs</a></strong><span>TPO, EPDM rubber, and torch-down, installed, recovered, and repaired.</span></li>
+<li><strong><a href="metal-roofing.html">Metal roofs</a></strong><span>Standing seam and exposed-fastener panels for shops, warehouses, and offices.</span></li>
+<li><strong><a href="commercial-roof-insurance.html">Roof surveys and reports</a></strong><span>A written condition report with photos that a property manager can put in front of an owner.</span></li>
+<li><strong><a href="fortified-roofing.html">FORTIFIED&trade; roofs</a></strong><span>Built to the IBHS FORTIFIED standards, so the building can earn a designation.</span></li>
+<li><strong>Safety first</strong><span>Our safety program comes from the oilfield: job safety analyses, safety meetings, and inspections.</span></li>
 </ul>
-<div class="actions"><a class="btn btn-navy" href="free-inspection.html">Get a free quote</a></div>
+</div>
+<div class="col">
+<h3>Homes</h3>
+<ul>
+<li><strong><a href="roof-repair.html">Leak and wind repairs</a></strong><span>Pipe boots, flashing, valleys, and missing shingles.</span></li>
+<li><strong><a href="roof-replacement.html">New shingle roofs</a></strong><span>Tear-off down to the deck, new underlayment, drip edge, and ventilation.</span></li>
+<li><strong><a href="metal-roofing.html">Metal</a> and <a href="luxury-roofing.html">luxury roofs</a></strong><span>Standing seam, composite slate and shake, stone-coated steel, and cedar.</span></li>
+<li><strong><a href="storm-damage.html">Storm damage</a></strong><span>A written report with photos. You handle your claim with your insurance company; we don't act as your adjuster.</span></li>
+<li><strong><a href="gutters.html">Gutters</a>, siding, and repairs inside</strong><span>Seamless gutters, siding, and the sheetrock, paint, and floors after a leak. One company and one contract.</span></li>
+<li><strong><a href="roof-letter.html">Roof letters</a> and <a href="roof-care-plan.html">yearly care</a></strong><span>A letter for a home sale or your insurance, or a yearly roof care plan for $199.</span></li>
+</ul>
+</div>
+</div>
 </div>
 </section>
 
-<section class="section section-wash" id="process" aria-labelledby="process-title">
+<section class="section section-wash" id="prices" aria-labelledby="prices-title">
+<div class="wrap">
+<h2 id="prices-title">What it costs</h2>
+<p class="lead">Most roofers won't post prices. We do.</p>
+<ul class="prices">
+<li><span>Quote visit, with photos and a written price</span><b>Free</b></li>
+<li><span>Roof checkup with a written report, when there's nothing to fix or price yet</span><b>$125</b></li>
+<li><span>Roof repairs, depending on the repair</span><b>$75&ndash;$1,500</b></li>
+<li><span>Architectural shingles, per square, torn off and installed</span><b>$500&ndash;$750</b></li>
+<li><span>Standing seam metal, per square</span><b>$995&ndash;$1,325</b></li>
+</ul>
+<p class="note">A square is 100 square feet of roof. A 20-square shingle roof comes to roughly $10,000 to $15,000 before extras.</p>
+<p>Filing a hail claim? Our <a href="roof-claim-calculator.html">claim calculator</a> shows your share before you sign anything. Paying for a new roof yourself? See the <a href="straight-deal.html">KOG Straight Deal</a>.</p>
+<div class="actions"><a class="btn btn-navy" href="roof-cost-calculator.html">Price my roof</a><a class="btn btn-text" href="roof-prices.html">See every price</a></div>
+</div>
+</section>
+
+<section class="section" id="process" aria-labelledby="process-title">
 <div class="wrap">
 <h2 id="process-title">How a job goes</h2>
 <ol class="steps">
 <li><div><strong>The visit</strong><p>We get on the roof, and in the attic when needed, and take photos and video of what we find.</p></div></li>
 <li><div><strong>Photos and a written price</strong><p>What caused the problem, whether it calls for a repair or a replacement, and what it costs.</p></div></li>
 <li><div><strong>Your decision</strong><p>Take your time. The photos are yours to keep either way.</p></div></li>
-<li><div><strong>Written contract</strong><p>Scope, price, schedule, and warranty, spelled out before any work starts.</p></div></li>
-<li><div><strong>The work</strong><p>Daily cleanup, and a magnetic sweep of the yard, driveway, or parking lot when we finish.</p></div></li>
-<li><div><strong>Warranty</strong><p>Five years on labor for roofs 4/12 and steeper, one year on low-slope roofs, plus the manufacturer's material warranty.</p></div></li>
+<li><div><strong>The work</strong><p>Written contract first. Then daily cleanup, and a magnetic sweep of the yard, driveway, or parking lot when we finish.</p></div></li>
 </ol>
 </div>
 </section>
 
-<section class="section" id="guides" aria-labelledby="guides-title">
+<section class="section section-wash" id="guides" aria-labelledby="guides-title">
 <div class="wrap">
 <h2 id="guides-title">Roof guides</h2>
-<p class="lead">Straight answers to the questions building owners and homeowners ask most.</p>
 <ul class="guide-list">
-<li><a href="roof-leak-emergency.html">Roof leaking in the rain? What to do right now</a><p>Keep everyone safe, protect your things, and stop the water until the roof can be fixed.</p></li>
-<li><a href="hail-insurance-claim.html">Will insurance pay for a new roof after hail?</a><p>What decides a hail claim in Texas, how the claim works, and what to do if it's denied.</p></li>
-<li><a href="roof-insurance-poll.html">Your roof and your insurance: a quick poll</a><p>Eight questions about what your insurance company is doing about your roof. No name needed.</p></li>
-<li><a href="texas-roof-grant.html">Is there a Texas grant for a new roof?</a><p>What the 2027 grant bills would do, what happened to the $400 million plan, and the help you can get today.</p></li>
-<li><a href="roof-questions.html">Roof questions, answered straight</a><p>Hail, insurance, deductibles, repairs, and replacements: short answers to what Dallas-Fort Worth homeowners ask most.</p></li>
-<li><a href="storm-ready.html">KOG Storm Ready: get your roof on record before hail season</a><p>A $125 winter roof check with dated photos kept on file, plus hail alerts for your address.</p></li>
-<li><a href="hail-report.html">DFW hail report: where hail hit, month by month</a><p>Every day NOAA radar caught hail 1 inch or larger in the towns we serve, updated every morning.</p></li>
-<li><a href="roof-cost-calculator.html">Roof cost calculator</a><p>A ballpark for a new shingle or metal roof on your home, from our posted prices.</p></li>
-<li><a href="metal-roof-cost-calculator.html">Metal roof cost calculator</a><p>Metal next to shingles for your home, plus what an insurance credit could save you each year.</p></li>
-<li><a href="roof-financing.html">How roof financing works in Texas</a><p>Check monthly payment options from several lenders without hurting your credit, and what to check before you borrow.</p></li>
-<li><a href="straight-deal.html">The KOG Straight Deal on a new roof</a><p>For roofs you pay for yourself: free decking, free roof care for a year, up to 10 years on labor, and no surprise bills.</p></li>
-<li><a href="roof-claim-calculator.html">What will my roof claim cost me?</a><p>Texas deductibles are a percentage of your home's value now, and older roofs get paid less. See your share of a hail claim before you sign anything.</p></li>
-<li><a href="attic-ventilation.html">Why Texas roofs die early: attic ventilation</a><p>How soffit intake and ridge exhaust keep an attic from cooking the shingles, and the mistakes we find most.</p></li>
-<li><a href="roof-repair-or-replace.html">Roof repair or replacement? How to tell</a><p>The signs that point to a repair, the signs that point to a new roof, and what to ask any roofer.</p></li>
-<li><a href="roof-replacement-solar-panels.html">Have solar panels? Here&#x27;s how KOG replaces your roof</a><p>Your solar company takes the panels down and puts them back up, and KOG installs your new roof in between.</p></li>
-<li><a href="flat-roof-guide.html">TPO, EPDM, or torch-down? Flat roof options for commercial buildings</a><p>How the three common low-slope roofs compare, and what keeps any flat roof working longer.</p></li>
-<li><a href="storm-damage-guide.html">After a hail or wind storm: what to check and what to do</a><p>What damage looks like, what to do in the first 48 hours, and how to spot a storm chaser.</p></li>
-<li><a href="roof-types.html">Roof showroom: every roof type, and what goes under it</a><p>Shingles, Class 4, metal, stone-coated steel, composite, cedar, tile, and flat roofs side by side, every layer under a KOG roof, and what a FORTIFIED roof adds.</p></li>
-<li><a href="metal-roof-guide.html">Is a metal roof worth it?</a><p>Standing seam versus exposed-fastener panels, what you're paying for, and what hail does to metal.</p></li>
-<li><a href="wood-shake-roof-insurance.html">Insurance dropping you over a wood shake roof?</a><p>Your deadline, what to ask your insurance company, and your options: metal, shingles, synthetic shakes, or new cedar.</p></li>
+<li><a href="roof-leak-emergency.html">Roof leaking in the rain? What to do right now</a></li>
+<li><a href="hail-insurance-claim.html">Will insurance pay for a new roof after hail?</a></li>
+<li><a href="roof-repair-or-replace.html">Roof repair or replacement? How to tell</a></li>
+<li><a href="metal-roof-guide.html">Is a metal roof worth it?</a></li>
+<li><a href="roof-types.html">Roof showroom: every roof type, and what goes under it</a></li>
+<li><a href="roof-questions.html">Roof questions, answered straight</a></li>
 </ul>
-</div>
-</section>
-
-<section class="section section-wash" id="about" aria-labelledby="about-title">
-<div class="wrap">
-<h2 id="about-title">About KOG Roofing</h2>
-<p>KOG Roofing started in 2010 with a stack of work orders and business cards, and sold its first roof at sundown on the first day. Since then KOG has sold and run hundreds of jobs, from shingle re-roofs to TPO, EPDM, torch-down, and metal.</p>
-<p>We run each job ourselves: the inspection, the estimate, the material order, and the crew schedule. Our favorite part of the work hasn't changed. It's telling an owner the truth about their roof, finishing the job right, and driving home knowing they're happy.</p>
-<p><a href="about.html">Read how KOG started</a></p>
+<div class="actions"><a class="btn btn-navy" href="roof-guides.html">See all 39 guides and tools</a></div>
 </div>
 </section>
 
 <section class="section" id="area" aria-labelledby="area-title">
 <div class="wrap">
 <h2 id="area-title">Where we work</h2>
-<p class="lead">KOG Roofing works across the whole Dallas-Fort Worth Metroplex. We come to you: homes, shops, offices, warehouses, and churches in these fourteen counties.</p>
-<ul class="areas">
-<li><strong><a href="fort-worth-roofing.html">Tarrant County</a></strong><span><a href="fort-worth-roofing.html">Fort Worth</a>, <a href="arlington-roofing.html">Arlington</a>, <a href="mansfield-roofing.html">Mansfield</a>, <a href="keller-roofing.html">Keller</a>, <a href="southlake-roofing.html">Southlake</a>, <a href="colleyville-roofing.html">Colleyville</a>, <a href="grapevine-roofing.html">Grapevine</a>, <a href="north-richland-hills-roofing.html">North Richland Hills</a>, <a href="azle-roofing.html">Azle</a>, <a href="benbrook-roofing.html">Benbrook</a>, <a href="euless-roofing.html">Euless</a>, <a href="bedford-roofing.html">Bedford</a>, <a href="haltom-city-roofing.html">Haltom City</a></span></li>
-<li><strong><a href="dallas-roofing.html">Dallas County</a></strong><span>Dallas, Irving, <a href="grand-prairie-roofing.html">Grand Prairie</a>, Garland, Mesquite, Richardson</span></li>
-<li><strong>Collin County</strong><span>Plano, Frisco, McKinney, Allen, Wylie</span></li>
-<li><strong>Denton County</strong><span>Denton, Lewisville, Flower Mound, Little Elm, The Colony</span></li>
-<li><strong>Johnson County</strong><span><a href="cleburne-roofing.html">Cleburne</a>, <a href="burleson-roofing.html">Burleson</a>, <a href="joshua-roofing.html">Joshua</a>, Alvarado</span></li>
-<li><strong>Parker County</strong><span><a href="weatherford-roofing.html">Weatherford</a>, <a href="aledo-roofing.html">Aledo</a>, <a href="willow-park-roofing.html">Willow Park</a>, Springtown</span></li>
-<li><strong>Ellis County</strong><span><a href="waxahachie-roofing.html">Waxahachie</a>, <a href="midlothian-roofing.html">Midlothian</a>, Ennis, Red Oak</span></li>
-<li><strong><a href="granbury-roofing.html">Hood County</a></strong><span>Granbury, DeCordova, <a href="pecan-plantation-roofing.html">Pecan Plantation</a>, Tolar, Lipan</span></li>
-<li><strong>Wise County</strong><span>Decatur, Bridgeport, Rhome, Boyd</span></li>
-<li><strong>Rockwall County</strong><span>Rockwall, Royse City, Heath, Fate</span></li>
-<li><strong>Erath County</strong><span><a href="stephenville-roofing.html">Stephenville</a>, Dublin</span></li>
-<li><strong>Somervell County</strong><span><a href="glen-rose-roofing.html">Glen Rose</a></span></li>
-<li><strong>Kaufman County</strong><span>Forney, Terrell, Kaufman, Crandall</span></li>
-<li><strong>Hunt County</strong><span>Greenville, Commerce, Caddo Mills, Quinlan</span></li>
+<p class="lead">The whole Dallas-Fort Worth Metroplex: fourteen counties and more than 130 towns. We come to you.</p>
+<ul class="town-list">
+<li><a href="fort-worth-roofing.html">Fort Worth</a></li>
+<li><a href="dallas-roofing.html">Dallas</a></li>
+<li><a href="aledo-roofing.html">Aledo</a></li>
+<li><a href="arlington-roofing.html">Arlington</a></li>
+<li><a href="azle-roofing.html">Azle</a></li>
+<li><a href="bedford-roofing.html">Bedford</a></li>
+<li><a href="benbrook-roofing.html">Benbrook</a></li>
+<li><a href="burleson-roofing.html">Burleson</a></li>
+<li><a href="cleburne-roofing.html">Cleburne</a></li>
+<li><a href="colleyville-roofing.html">Colleyville</a></li>
+<li><a href="euless-roofing.html">Euless</a></li>
+<li><a href="glen-rose-roofing.html">Glen Rose</a></li>
+<li><a href="granbury-roofing.html">Granbury</a></li>
+<li><a href="grand-prairie-roofing.html">Grand Prairie</a></li>
+<li><a href="grapevine-roofing.html">Grapevine</a></li>
+<li><a href="haltom-city-roofing.html">Haltom City</a></li>
+<li><a href="joshua-roofing.html">Joshua</a></li>
+<li><a href="keller-roofing.html">Keller</a></li>
+<li><a href="mansfield-roofing.html">Mansfield</a></li>
+<li><a href="midlothian-roofing.html">Midlothian</a></li>
+<li><a href="north-richland-hills-roofing.html">North Richland Hills</a></li>
+<li><a href="pecan-plantation-roofing.html">Pecan Plantation</a></li>
+<li><a href="southlake-roofing.html">Southlake</a></li>
+<li><a href="stephenville-roofing.html">Stephenville</a></li>
+<li><a href="waxahachie-roofing.html">Waxahachie</a></li>
+<li><a href="weatherford-roofing.html">Weatherford</a></li>
+<li><a href="willow-park-roofing.html">Willow Park</a></li>
 </ul>
-<p style="margin-top:22px"><a class="btn btn-navy" href="service-areas.html">See every town we serve, and check your ZIP</a></p>
-<p class="note">Just outside these counties? Call and ask. If we can do the job right, we'll come.</p>
+<div class="actions"><a class="btn btn-navy" href="service-areas.html">Find your town or ZIP</a></div>
+</div>
+</section>
+
+<section class="section section-wash" id="about" aria-labelledby="about-title">
+<div class="wrap">
+<h2 id="about-title">About KOG Roofing</h2>
+<p>KOG Roofing started in 2010 and sold its first roof at sundown on the first day. Since then KOG has sold and run hundreds of jobs. We run each one ourselves: the inspection, the estimate, the material order, and the crew schedule.</p>
+<p><a href="about.html">Read how KOG started</a></p>
 </div>
 </section>
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
 <div class="wrap">
 <h2 id="contact-title">Call, text, or send a request</h2>
-<p>Tell us whether it's a home or a commercial building, what you're seeing, and the best time to reach you.</p>
-<p><strong>Emergency? Call any time, day or night.</strong> If water is coming in, we'll come <a href="storm-damage.html#tarping">tarp the roof</a> and stop it.</p>
+<p>Call and you get a real person, not a call center. Texts and online requests get an answer within an hour, 7 AM to 7 PM, Monday through Saturday. If water is coming in, call any time, day or night.</p>
 <a class="phone-big" href="tel:+18175502339">(817) 550-2339</a>
 <div class="actions" style="margin:6px 0 18px"><a class="btn btn-yellow" href="free-inspection.html">Get a free quote online</a><a class="btn btn-line" href="sms:+18175502339?&amp;body=Hi%20KOG%20Roofing%2C%20I%20found%20you%20online.%20">Text us</a></div>
 <p><strong>Booking online?</strong> Mention code <strong style="color:var(--yellow)">KOG100</strong> for $100 off any job of $500 or more that you pay for yourself. <a href="roof-prices.html#coupon" style="color:var(--white)">Details</a>.</p>
 <p class="email">Email: <a href="mailto:office@kogroofs.com">office@kogroofs.com</a></p>
-<p><strong>Fast answers:</strong> Call and you get a real person, not a call center. Texts and online requests get an answer within an hour, 7 AM to 7 PM, Monday through Saturday.</p>
-<p><strong>Hours:</strong> Monday through Saturday, 7 AM to 7 PM. Emergency calls 24/7.<br><strong>Payment:</strong> cash, check, card, Zelle, Bitcoin, and other crypto.</p>
+<p><strong>Payment:</strong> cash, check, card, Zelle, Bitcoin, and other crypto.</p>
 </div>
 </section>
 
@@ -789,6 +777,7 @@ We take cash, check, card, Zelle, and crypto.</p>
 <div class="foot-col">
 <p class="foot-h" id="fh4">Roof guides</p>
 <ul aria-labelledby="fh4">
+<li><a href="roof-guides.html">All roof guides</a></li>
 <li><a href="roof-types.html">Roof showroom</a></li>
 <li><a href="roof-questions.html">Roof questions</a></li>
 <li><a href="metal-roof-guide.html">Metal roofs</a></li>
