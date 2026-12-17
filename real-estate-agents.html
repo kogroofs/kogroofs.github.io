@@ -297,7 +297,11 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 @media (min-width:640px){.sheet{grid-template-columns:280px 1fr;gap:34px;align-items:start}}
 .article-head .btn-yellow:hover{border-color:var(--white)}
 .article h2[id],.form-card{scroll-margin-top:18px}
+.proof{margin:0 0 8px;padding:2px 0 2px 18px;border-left:6px solid var(--line)}
+.proof blockquote{margin:0 0 .4em;font-size:1.1rem}
+.proof figcaption{font-size:.95rem;color:var(--steel)}
 .pair{display:grid;gap:0 18px}
+@media (min-width:600px){.pair .field{display:flex;flex-direction:column}.pair .field input{margin-top:auto}}
 @media (min-width:600px){.pair{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -362,6 +366,11 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <p>A free one-page sheet to hand your buyers at closing, with your name at the top. And a roofer to call when the inspection report flags the roof.</p>
 </div>
 
+<figure class="proof">
+<blockquote>Their service was timely as promised. Very friendly service and did a great job of cleanup. Price was fair and worked with insurance.</blockquote>
+<figcaption>Danny J., KOG customer. <a href="https://www.facebook.com/kogroofing">90% recommend KOG on Facebook (10 reviews)</a></figcaption>
+</figure>
+
 <h2>Your New Home: Who to Call</h2>
 <p>Your buyers get the keys, and a week later something breaks. This page goes on the fridge, so they know who to call and who gave it to them.</p>
 <div class="sheet">
@@ -405,7 +414,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <li>What you need: a price range, a written price, a report, or a letter.</li>
 <li>Who should get it: you, your client, or both.</li>
 </ol>
-<p>If we can't make your date, we'll tell you right then, so you can call somebody else.</p>
+<p><strong>Start with your deadline.</strong> You'll hear back within an hour, 7&nbsp;AM to 7&nbsp;PM, Monday through Saturday, on whether we can make it.</p>
 
 <form class="form-card" id="request-form" novalidate>
 <h2>Get your sheet, or ask about a roof</h2>
@@ -435,8 +444,9 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <input type="text" id="a-broker" name="brokerage" autocomplete="organization" maxlength="60" required>
 </div>
 <div class="field">
-<label for="a-phone">Phone</label>
-<input type="tel" id="a-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required>
+<label for="a-phone">Phone <span class="opt" id="a-phone-opt">(optional)</span></label>
+<span class="hint" id="a-phone-hint">We print it on your sheet.</span>
+<input type="tel" id="a-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="a-phone-hint">
 </div>
 <div class="field">
 <label for="a-email">Email</label>
@@ -477,6 +487,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 </div>
 </div>
 
+<p class="fine" id="a-blank">Rather not fill this in? <a href="new-home-who-to-call.pdf">Get the blank one</a> and write your name on it.</p>
 <p class="fine">By sending this form, you agree that KOG Roofing may call, text, or email you about your request. Your request goes to KOG only. We never sell or share it.</p>
 <button type="submit" class="btn btn-navy submit" id="a-send">Get my sheet</button>
 <p class="status" id="request-status" role="status" aria-live="polite"></p>
@@ -673,6 +684,8 @@ function kogForm(form, opts) {
     roof.hidden = sheet;
     Array.prototype.forEach.call(roof.querySelectorAll("input,textarea"), function (el) { el.disabled = sheet; });
     form.address.required = !sheet;
+    form.phone.required = !sheet;
+    ["a-phone-opt", "a-phone-hint", "a-blank"].forEach(function (id) { document.getElementById(id).hidden = !sheet; });
     send.textContent = sheet ? "Get my sheet" : "Send my request";
   }
   need.addEventListener("change", sync);
