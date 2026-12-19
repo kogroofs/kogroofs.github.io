@@ -1,6 +1,6 @@
 {
  "v": 1,
- "checked": "2026-12-18T17:45Z",
+ "checked": "2026-12-19T17:10Z",
  "start": "2023-01-01",
  "latest_hail": "2026-12-05",
  "bbox": [
@@ -15,5 +15,7 @@
  "min_size": 0.75,
  "track_pieces": 46076,
  "ground_reports": 3,
- "warnings": []
+ "warnings": [
+  "ground reports 2026-12-17 not updated (HTTP Error 502: Bad Gateway)"
+ ]
 }
