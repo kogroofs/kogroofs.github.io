@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """KOG Roofing hail data builder.
 
-Runs every night on GitHub (see .github/workflows/hail-data.yml). It:
+Runs every two hours on GitHub (see .github/workflows/hail-data.yml). It:
   1. Downloads NOAA radar hail detections (NEXRAD Level III hail signatures,
      NOAA NCEI Severe Weather Data Inventory) for the KOG service area.
+     These can take weeks to reach NOAA's public archive.
   2. Downloads NOAA Storm Prediction Center ground hail reports for the
-     last few days.
+     storm day in progress and the last few days, so a storm shows up
+     within hours.
   3. Builds small map tiles in hail-data/tiles/ that the Hail Check page
      (hail-check.html) reads in the visitor's browser.
   4. When hail 1 inch or larger hits towns in the service area, opens a
@@ -57,6 +59,7 @@ PHONE = "(817) 550-2339"
 SWDI_URL = ("https://www.ncei.noaa.gov/swdiws/csv/nx3hail/{start}:{end}"
             "?bbox={w},{s},{e},{n}")
 SPC_URL = "https://www.spc.noaa.gov/climo/reports/{d}_rpts_hail.csv"
+SPC_TODAY_URL = "https://www.spc.noaa.gov/climo/reports/today_hail.csv"
 USER_AGENT = "KOG Roofing hail check (https://kogroofs.com; kogroofs@gmail.com)"
 RADAR_HEADER = ["ZTIME", "WSR_ID", "CELL_ID", "PROB", "SEVPROB", "MAXSIZE", "LAT", "LON"]
 GROUND_HEADER = ["UTC", "LOCAL_DATE", "SIZE", "LAT", "LON", "LOCATION", "COUNTY", "STATE"]
@@ -199,13 +202,24 @@ def spc_local(conv_day, hhmm):
 def update_ground(today):
     os.makedirs(GROUND_DIR, exist_ok=True)
     new = {}
+    # SPC storm days run 12Z to 12Z. The live file holds the storm day still in
+    # progress, so a storm's reports reach the site the same evening instead of
+    # waiting for the dated file the next morning.
+    live_day = (datetime.now(timezone.utc) - timedelta(hours=12)).date()
+    if os.environ.get("HAIL_TODAY"):  # local testing only
+        live_day = today
+    sources = [(live_day, SPC_TODAY_URL)]
     for back in (1, 2, 3, 4):
         day = today - timedelta(days=back)
-        url = SPC_URL.format(d=day.strftime("%y%m%d"))
+        sources.append((day, SPC_URL.format(d=day.strftime("%y%m%d"))))
+    for day, url in sources:
+        live = url == SPC_TODAY_URL
         try:
             text = http_get(url, tries=2)
         except urllib.error.HTTPError as e:
-            if e.code != 404:
+            if live:
+                log(f"live ground reports ({day}): not available ({e.code})")
+            elif e.code != 404:
                 warn(f"ground reports {day} not updated ({e})")
             continue
         except Exception as e:
@@ -213,6 +227,7 @@ def update_ground(today):
             continue
         reader = csv.reader(io.StringIO(text))
         header = next(reader, [])
+        in_area = 0
         if [h.strip().lower() for h in header[:7]] != ["time", "size", "location", "county", "state", "lat", "lon"]:
             warn(f"ground reports {day}: unexpected format {header[:8]}")
             continue
@@ -232,6 +247,9 @@ def update_ground(today):
             key = (t.strftime("%Y-%m-%dT%H:%MZ"), f"{lat:.3f}", f"{lon:.3f}")
             new[key] = [key[0], local.isoformat(), f"{size:.2f}", f"{lat:.3f}", f"{lon:.3f}",
                         tidy(row[2].strip()), tidy(row[3].strip()), row[4].strip().upper()]
+            in_area += 1
+        if live:
+            log(f"live ground reports ({day}): {in_area} in the area")
         if not FIXTURES:
             time.sleep(1)
     by_month = {}

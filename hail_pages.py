@@ -146,11 +146,11 @@ def build_report(today, hits, pages):
     month_name = MONTH_NAMES[today.month - 1]
     if this_month:
         b = biggest(this_month)
-        lines.append(f"So far this {month_name}, NOAA weather radar has picked up hail 1 inch or larger "
+        lines.append(f"So far this {month_name}, NOAA radar and storm spotter reports show hail 1 inch or larger "
                      f"in towns we serve on {len(this_month)} day{'s' if len(this_month) != 1 else ''}. "
                      f"The biggest was {size_text(b[1])} near {esc(b[2])} on {long_date(b[0])}.")
     else:
-        lines.append(f"So far this {month_name}, NOAA weather radar hasn't picked up hail 1 inch or larger "
+        lines.append(f"So far this {month_name}, NOAA radar and storm spotter reports haven't shown hail 1 inch or larger "
                      f"in any of the towns we serve.")
         if last_day:
             rec = hits[last_day]
@@ -219,7 +219,8 @@ def schema(today, start, modified):
         "name": "DFW hail report: radar-detected hail 1 inch or larger by town",
         "description": ("Every day NOAA NEXRAD weather radar detected hail 1 inch or larger within "
                         f"{hb.TOWN_RADIUS:g} miles of a ZIP code center in the Dallas-Fort Worth towns KOG Roofing "
-                        "serves, with the biggest estimated stone size for each town. Updated every morning."),
+                        "serves, with the biggest estimated stone size for each town, plus NOAA Storm Prediction "
+                        "Center spotter reports. Updated several times a day."),
         "url": URL,
         "creator": BIZ_ORG,
         "publisher": BIZ_ORG,
@@ -287,7 +288,7 @@ def main():
     new_report = re.search(r"<!-- KOG:REPORT:START -->.*?<!-- KOG:REPORT:END -->", page, re.S).group(0)
     changed = new_report != old_report
     modified = today if changed else (old_modified(page) or today)
-    page, _ = swap(page, "CHECKED", f"Updated every morning from NOAA weather radar. Last checked {long_date(today)}.")
+    page, _ = swap(page, "CHECKED", f"Updated several times a day from NOAA radar and storm reports. Last checked {long_date(today)}.")
     page, _ = swap(page, "SCHEMA", schema(today, start, modified))
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write(page)

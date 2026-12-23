@@ -2,7 +2,7 @@ name: Hail data
 
 on:
   schedule:
-    - cron: "17 12 * * *"
+    - cron: "41 */2 * * *"
   workflow_dispatch:
   push:
     branches: [main]
