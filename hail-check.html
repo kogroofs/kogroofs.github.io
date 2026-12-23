@@ -244,6 +244,7 @@ fieldset.field{border:0;min-width:0;padding:0;margin:0 0 20px}
 .choices input:checked+span{background:var(--navy);color:var(--white)}
 .choices input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
 .check{display:flex;gap:12px;align-items:flex-start;font-weight:700;color:var(--navy);cursor:pointer;margin:0}
+.field>label.check{display:flex}
 .check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--navy);flex:none}
 .check .hint{font-weight:400;margin:2px 0 0}
 .err-msg{color:#A12A1A;font-weight:700;font-size:.95rem;margin:6px 0 0}
@@ -447,7 +448,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 
 <form class="form-card" id="alert-form" novalidate>
 <h2 id="alerts">Get a heads-up when hail hits near you</h2>
-<p>Sign up once. When radar picks up hail 1 inch or larger near your address, we'll email you. Hail damage often doesn't leak right away, so it's easy to miss.</p>
+<p>Sign up once. When NOAA radar or storm spotters report hail 1 inch or larger near your address, we'll email you. Hail damage often doesn't leak right away, so it's easy to miss.</p>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field">
 <label for="a-email">Email</label>
@@ -471,12 +472,13 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 </div>
 <p class="fine"><strong>Bonus:</strong> use code <strong>KOG100</strong> for $100 off any job of $500 or more that you pay for yourself. <a href="roof-prices.html#coupon">Details</a>.</p>
 <p class="fine">We'll only contact you about hail near this address. Every alert tells you how to stop them, and we never sell your information.</p>
+<p class="fine">Looking after several properties? <a href="property-hail-alerts.html">Sign up for property hail alerts</a>.</p>
 <button type="submit" class="btn btn-navy submit">Sign me up</button>
 <p class="status" id="alert-status" role="status" aria-live="polite"></p>
 </form>
 <div class="thanks" id="alert-thanks" hidden tabindex="-1">
 <h2>You're signed up.</h2>
-<p>When radar picks up hail 1 inch or larger near your address, we'll email you a heads-up.</p>
+<p>When NOAA radar or storm spotters report hail 1 inch or larger near your address, we'll email you a heads-up.</p>
 <p>Want someone to look at the roof now? <a href="free-inspection.html">Get a free storm check</a>.</p>
 </div>
 
