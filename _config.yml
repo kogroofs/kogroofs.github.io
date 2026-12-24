@@ -1,0 +1,7 @@
+# Files that run the site but aren't part of it. They stay off the published website.
+exclude:
+  - hail_builder.py
+  - hail_pages.py
+  - jobs_builder.py
+  - town_hail.py
+  - indexnow.py
