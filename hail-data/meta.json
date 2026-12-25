@@ -1,6 +1,6 @@
 {
  "v": 1,
- "checked": "2026-12-24T23:14Z",
+ "checked": "2026-12-25T06:56Z",
  "start": "2023-01-01",
  "latest_hail": "2026-12-22",
  "bbox": [
@@ -15,7 +15,5 @@
  "min_size": 0.75,
  "track_pieces": 46076,
  "ground_reports": 13,
- "warnings": [
-  "ground reports 2026-12-20: unexpected format []"
- ]
+ "warnings": []
 }
