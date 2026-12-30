@@ -10,6 +10,12 @@
 <meta property="og:description" content="Glen Rose, TX roof repair and replacement. Radar picked up hail 1 inch or larger near Glen Rose on 15 days since 2023. Night and morning hail, city permit rules, and roofers from nearby Granbury.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/glen-rose-roofing.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -246,7 +252,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
    "name": "Do I need a permit for a new roof in Glen Rose?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Inside city limits, the city's permit page lists roof repair and replacement among projects that need a permit, but says one isn't required when only shingles are replaced. Out in Somervell County, different rules apply. Call the city at (254) 897-2272 to confirm for your job."
+    "text": "Inside city limits, the city's permit page lists roof repair and replacement among projects that need a permit. An older version of the page skipped the permit for shingles-only jobs, but the current one doesn't say that. Out in Somervell County, different rules apply. Call the city at (254) 897-2272 to confirm for your job."
    }
   },
   {
@@ -313,7 +319,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -357,7 +363,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <p class="note">Counted through November 2026, by the first 1-inch radar reading each day within 3 miles of the 76043 ZIP center.</p>
 
 <h2>Permits in Glen Rose</h2>
-<p>The City of Glen Rose's permit page lists roof repair and replacement among the projects that need a permit, with a note that one isn't required when only shingles are replaced. Contractors register with the city every year for $75 and have to show proof of insurance naming the City of Glen Rose. The permit department is at 201 Vernon St., (254) 897-2272.</p>
+<p>The City of Glen Rose's permit page lists roof repair and replacement among the projects that need a permit. An older version of that page made an exception when only shingles were replaced, but the current one doesn't. Skipping a permit doubles the fee, and the city can order the work removed. Contractors register with the city every year for $75 and have to show proof of insurance naming the City of Glen Rose. The permit department is at 201 Vernon St., (254) 897-2272.</p>
 <p>The city covers only about 4 square miles, so a lot of houses with a Glen Rose address are out in Somervell County instead. We check which rules apply to your property before work starts.</p>
 
 <h2>Homes in Glen Rose</h2>
@@ -382,7 +388,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   <h3>How much does a new roof cost in Glen Rose?</h3>
 <p>For architectural shingles, KOG charges $500 to $750 a square (100 square feet) with tear-off, so a 20-square roof of about 2,000 square feet is roughly $10,000 to $15,000 before decking. For metal, figure $645 to $860 a square for panel and $995 to $1,325 for standing seam. We put the exact price in writing after a <a href="free-inspection.html">free quote visit</a>. See <a href="#prices">Glen Rose prices</a> above.</p>
 <h3>Do I need a permit for a new roof in Glen Rose?</h3>
-<p>Inside city limits, the city's permit page lists roof repair and replacement among projects that need a permit, but says one isn't required when only shingles are replaced. Out in Somervell County, different rules apply. Call the city at (254) 897-2272 to confirm for your job.</p>
+<p>Inside city limits, the city's permit page lists roof repair and replacement among projects that need a permit. An older version of the page skipped the permit for shingles-only jobs, but the current one doesn't say that. Out in Somervell County, different rules apply. Call the city at (254) 897-2272 to confirm for your job.</p>
 <h3>How often does it hail in Glen Rose?</h3>
 <p>Since January 2023, NOAA weather radar picked up hail 1 inch or larger near Glen Rose on 15 different days. The biggest was about 2.25 inches, on March 8, 2025. Through November 2026, seven of them started overnight or in the morning. Check your address in the <a href="hail-check.html">hail check</a>.</p>
 <h3>Do you really come out to Glen Rose?</h3>
@@ -391,7 +397,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   <h2>Where this comes from</h2>
   <ul class="note">
   <li><a href="https://www.ncei.noaa.gov/products/severe-weather-data-inventory">NOAA National Centers for Environmental Information: Severe Weather Data Inventory (radar hail signatures)</a></li>
-<li><a href="https://www.glenrosetexas.org/services/permits-and-applications/get-a-permit/">City of Glen Rose: Permit information (roof repair and replacement)</a></li>
+<li><a href="https://www.glenrosetexas.org/code-compliance/page/permit-information">City of Glen Rose: Permit information (roof repair and replacement)</a></li>
 <li><a href="https://www.glenrosetexas.org/media/996">City of Glen Rose: Contractor registration form ($75 a year, proof of insurance)</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Glen_Rose,_Texas">Wikipedia: Glen Rose, Texas (Barnard, mill, name, county seat, courthouse, 1902 tornado, Comanche Peak, census counts, area)</a></li>
 <li><a href="https://www.yahoo.com/news/thankful-alive-parts-north-texas-200309162.html">Yahoo News: The March 8, 2025 North Texas storms</a></li>

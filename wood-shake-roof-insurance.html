@@ -10,6 +10,12 @@
 <meta property="og:description" content="Got a non-renewal letter over your cedar shake or wood roof? Your deadline, what to ask your insurance company, and your Texas options: metal, shingles, synthetic shakes, or new cedar.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/wood-shake-roof-insurance.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -302,7 +308,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -403,7 +409,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <li><a href="https://www.tdi.texas.gov/pubs/pc/fair-overview.pdf">Texas Department of Insurance: Texas FAIR Plan Association overview (Oct. 2026)</a></li>
 <li><a href="https://tfsweb.tamu.edu/wp-content/uploads/2024/05/FirewiseFactSheetsRoofingMaterials_TFS-Logo.ashx_.pdf">IBHS fact sheet on roofing materials and wildfire, shared by Texas A&amp;M Forest Service</a></li>
 <li><a href="https://surviving-wildfire.extension.org/fire-ratings-for-roofing-material">Surviving Wildfire (Cooperative Extension): Fire ratings for roofing material</a></li>
-<li><a href="https://www.lsuagcenter.com/~/media/system/8/0/b/3/80b3358d2a394b0dd3e4eb8f3cd7235b/pub3104codecompliantroofinginstalllowres.pdf">LSU AgCenter: Code-compliant roofing installation (solid decks under shingles)</a></li>
+<li><a href="https://basc.pnnl.gov/resource-guides/asphalt-shingle-roofs">U.S. Department of Energy, Building America Solution Center: asphalt shingle roofs</a></li>
 <li><a href="https://www.westlakeroyalbuildingproducts.com/roofing/davinci-roofscapes/faqs?page=1">DaVinci Roofscapes: Composite shake FAQs (Class A fire, Class 4 impact)</a></li>
 <li><a href="https://www.bravarooftile.com/homeowners/compare-cedar-shake-vs-composite/">Brava Roof Tile: Composite shake vs. cedar shake (Class A or Class C fire, Class 4 impact)</a></li>
 <li><a href="https://professionalroofing.net/articles/article/4400">Professional Roofing (NRCA): Reroofing by the book (metal over wood shakes)</a></li>

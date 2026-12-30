@@ -10,6 +10,12 @@
 <meta property="og:description" content="Brown spot on the ceiling? When it shows up tells you if it&#x27;s the roof, the AC drain, or plumbing. A simple test for each one, who to call, and what the roof fixes cost in DFW.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/ceiling-water-stain.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -277,7 +283,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +

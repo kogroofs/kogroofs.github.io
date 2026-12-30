@@ -10,6 +10,12 @@
 <meta property="og:description" content="Joshua, TX roof repair and replacement. Radar picked up hail 1 inch or larger near Joshua on 11 days since 2023. Back-to-back June 2023 hail, the May 2025 storm, permits, and posted prices.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/joshua-roofing.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -313,7 +319,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -394,7 +400,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   <ul class="note">
   <li><a href="https://www.ncei.noaa.gov/products/severe-weather-data-inventory">NOAA National Centers for Environmental Information: Severe Weather Data Inventory (radar hail signatures)</a></li>
 <li><a href="https://ecode360.com/40366356">City of Joshua Code: Article A2.000, Building Permits (contractor registration and fees)</a></li>
-<li><a href="https://www.cityofjoshuatx.us/development-services/pages/permitting-forms-applications">City of Joshua: Permitting forms and applications</a></li>
+<li><a href="https://www.cityofjoshuatx.us/1288/Permitting-Forms-Applications">City of Joshua: Permitting forms and applications</a></li>
+<li><a href="https://www.cityofjoshuatx.us/1283/Solicitor-Information">City of Joshua: Solicitor information (door-to-door permit)</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Joshua,_Texas">Wikipedia: Joshua, Texas (history and census population)</a></li>
 <li><a href="https://www.nbcdfw.com/weather/weather-connection/photos-damaging-hail-falls-on-north-texas-june-12-13-2023/3276533/">NBC DFW: Viewer hail photos, June 12-13, 2023 (Joshua)</a></li>
 <li><a href="https://www.cbsnews.com/texas/news/storms-large-hail-damaging-winds-north-texas-weekend-first-alert-weather-day">CBS News Texas: May 16, 2025 storms</a></li>

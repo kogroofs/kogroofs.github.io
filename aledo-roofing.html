@@ -10,6 +10,12 @@
 <meta property="og:description" content="Aledo, TX roof repair and replacement. Radar picked up hail 1 inch or larger near Aledo on 8 days since 2023. Late-day hail, city limits and contractor rules, and posted prices.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/aledo-roofing.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -313,7 +319,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -357,7 +363,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <p class="note">Through November 2026, timed from radar's first 1-inch reading within 3 miles of the 76008 ZIP center each day.</p>
 
 <h2>Permits and city limits in Aledo</h2>
-<p>The City of Aledo covers only about 2.6 square miles, so check whether your house is inside city limits before assuming city rules apply. Inside them, contractors register with the city every year, at $100 for the first year or a renewal. The city's fee schedule sets the charge for work done without a required permit at double the permit fee, plus any penalties the law allows. We confirm what your re-roof needs before work starts.</p>
+<p>The City of Aledo covers only about 2.6 square miles, so check whether your house is inside city limits before assuming city rules apply. Inside them, contractors register with the city every year, at $100. The city's fee schedule sets the charge for work done without a required permit at double the permit fee, plus any penalties the law allows. We confirm what your re-roof needs before work starts.</p>
 
 <h2>Homes in Aledo</h2>
 <p>Aledo started in the late 1870s as a farming community called Parker's Station, in the Clear Fork Valley of the Trinity River. When the Texas and Pacific Railroad came through in 1879, it became the first coal and water stop in Parker County for westbound trains. In 1882 a railroad official had it named for his hometown, Aledo, Illinois, and the Aledo post office opened that year. Shops grew up along Front Street, next to the tracks that still run through downtown. The city incorporated in 1963.</p>
@@ -390,8 +396,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   <ul class="note">
   <li><a href="https://www.ncei.noaa.gov/products/severe-weather-data-inventory">NOAA National Centers for Environmental Information: Severe Weather Data Inventory (radar hail signatures)</a></li>
 <li><a href="https://www.aledotx.gov/Finance/FY25-26%20FEE%20SCHEDULE.pdf?t=202607061653500">City of Aledo: FY25-26 fee schedule (contractor registration, work without a permit)</a></li>
-<li><a href="https://www.aledotx.gov/discover-aledo-rich-history-dynamic-future/pages/history-aledo-texas">City of Aledo: History of Aledo (Parker's Station, 1879 railroad, 1882 name, Front Street)</a></li>
-<li><a href="https://www.aledotx.gov/node/1781">City of Aledo: History (1963 incorporation)</a></li>
+<li><a href="https://atlas.thc.texas.gov/Details/5507017978">Texas Historical Commission: City of Aledo marker (1879 railroad, 1882 name, Front Street)</a></li>
+<li><a href="https://aledotx.gov/residents/about_aledo,_texas.php">City of Aledo: About Aledo (1879 railroad, 1882 name, 1963 incorporation)</a></li>
 <li><a href="https://www.texasalmanac.com/places/aledo">Texas Almanac, from the Handbook of Texas: Aledo</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Aledo,_Texas">Wikipedia: Aledo, Texas (area, 2020 census)</a></li>
 <li><a href="https://texasescapes.com/CentralTexasTownsNorth/Aledo-Texas.htm">Texas Escapes: Aledo (1990 to 2010 census counts)</a></li>

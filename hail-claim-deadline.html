@@ -10,6 +10,12 @@
 <meta property="og:description" content="Many Texas policies give you one year from a storm to report roof damage. The deadlines on a hail claim, how to find your storm date, and why waiting costs you.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/hail-claim-deadline.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -262,7 +268,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -331,7 +337,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <li><a href="https://tdi.texas.gov/blog/insurance-claim-deadlines.html">Texas Department of Insurance: Insurance claim deadlines</a></li>
 <li><a href="https://www.tdi.texas.gov/column/hail-damage-tips-to-file-an-insurance-claim.html">Texas Department of Insurance: Hail damage tips to file an insurance claim</a></li>
 <li><a href="https://www.propertyinsurancecoveragelaw.com/blog/texas-appeals-court-holds-contractual-twoyear-limitations-void-if-it-begins-to-run-before-insured-can-bring-and-maintain-an-action/">Property Insurance Coverage Law: Texas court on two-year contractual limits</a></li>
-<li><a href="https://mondaq.com/unitedstates/insurance-laws-and-products/707978/first-ruling-on-new-texas-insurance-code-provision">Mondaq: First ruling on new Texas Insurance Code provision (61-day notice)</a></li>
+<li><a href="https://www.legal500.com/intelligence/united-states/insurance/first-ruling-on-new-texas-insurance-code-provision">Legal 500: First ruling on new Texas Insurance Code provision (61-day notice)</a></li>
 </ul>
 <p class="note">This is general information, not legal or insurance advice. Your policy and your insurance company decide what a claim pays.</p>
 </div>

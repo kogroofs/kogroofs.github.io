@@ -10,6 +10,12 @@
 <meta property="og:description" content="Texas doesn&#x27;t license roofing contractors. What that means for you, which cities require registration and permits, and the six things to check before you hire a roofer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/texas-roofer-license.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -262,7 +268,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -332,7 +338,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <div class="more">
 <h2>Where this comes from</h2>
 <ul>
-<li><a href="https://www.roofsonly.com/blog/are-roofers-licensed-in-texas/">Roofs Only: Are roofers licensed in Texas?</a></li>
+<li><a href="https://nbcdfw.com/news/nbc-5-responds/how-to-research-roofers-if-you-suspect-hail-damage/3240920">NBC 5 Responds: How to research roofers (no state license in Texas)</a></li>
 <li><a href="https://contractorsliability.com/blog/texas-roofing-insurance-requirements-what-cities-like-dallas-houston-and-san-antonio-demand/">Contractors Liability: Texas roofing insurance requirements by city</a></li>
 <li><a href="https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00062I.htm">Texas Legislature: Senate Bill 62 (2027 session), as filed</a></li>
 <li><a href="https://www.tml.org/1182/November-20-2026-Number-44">Texas Municipal League: Legislative update, November 20, 2026</a></li>

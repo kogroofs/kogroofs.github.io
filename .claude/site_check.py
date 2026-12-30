@@ -7,7 +7,10 @@ the sitemap or llms.txt, noindex pages left in the sitemap, duplicate
 titles or descriptions, FAQ schema that doesn't match the page, review
 or rating schema on KOG itself, date signals that disagree, credential
 wording that needs a second look, and contact forms with no privacy
-link or no way to stop texts. Exits 1 if anything fails.
+link or no way to stop texts. Any outside link that is not in
+.claude/outside_links.json also fails: open the page in a real browser,
+make sure it is the right source for DFW, then add it with the date.
+Exits 1 if anything fails.
 """
 import html, json, os, re, sys
 
@@ -20,6 +23,11 @@ BLOCKED_CLAIMS = [r"\bKOG (?:is|are) (?:fully )?(?:licensed|insured|bonded)",
                   r"\b(?:GAF|Owens Corning|Malarkey|CertainTeed)[- ](?:certified|Master Elite|Preferred|Platinum)",
                   r"FORTIFIED[- ]certified roofer", r"Google Guaranteed"]
 problems = []
+with open(os.path.join(ROOT, ".claude", "outside_links.json"), encoding="utf-8") as fh:
+    OUTSIDE = json.load(fh)
+# Hosts that turned out dead, moved or wrong for a Texas roofer.
+BLOCKED_HOSTS = ("agate.tdi.texas.gov", "weather.gov/bmx", "www.waxahachie.com", "wbap.com", "/node/", "showpublisheddocument")
+NODE_OK = ("achp.gov", "sah-archipedia.org")
 
 def bad(page, msg):
     problems.append(f"{page}: {msg}")
@@ -101,6 +109,18 @@ for p in pages:
         if path not in files:
             bad(p, f"broken link: {u}")
 
+    for u in re.findall(r'<a\s[^>]*href="(https?://[^"]+)"', no_js):
+        u = html.unescape(u)
+        if u.startswith(SITE):
+            continue
+        if u not in OUTSIDE:
+            bad(p, f"outside link nobody has opened yet: {u}")
+        if any(h in u for h in BLOCKED_HOSTS) and not any(h in u for h in NODE_OK):
+            bad(p, f"outside link uses an address known to break: {u}")
+
+    if p != "404.html" and 'property="og:image"' not in t:
+        bad(p, "no preview picture (og:image)")
+
     if p != "privacy.html" and 'href="privacy.html"' not in no_js and 'href="/privacy.html"' not in no_js:
         bad(p, "no link to privacy.html")
     for form in re.findall(r"<form.*?</form>", no_js, re.S):
@@ -132,5 +152,7 @@ for p in pages:
 
 for line in problems:
     print("FAIL", line)
+waiting = sorted(u for u, v in OUTSIDE.items() if not v.get("opened"))
+print(f"{len(OUTSIDE)} outside links on the list, {len(waiting)} still to open live")
 print(f"{len(pages)} pages checked, {len(problems)} problem(s)")
 sys.exit(1 if problems else 0)

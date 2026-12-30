@@ -14,5 +14,6 @@ Run `python3 .claude/site_check.py` before every publish. It has to say `0 probl
 8. **Business info matches the Google profile exactly.** No street address on the site.
 9. **One big change at a time.**
 10. **Forms.** Every form that takes contact details links to `privacy.html`. Every form that takes a phone number says how to stop texts. If a form, tool or outside service changes what it collects or where it goes, update `privacy.html` in the same change.
+11. **Outside links.** Before a link to another site goes on a page, open it in a real browser. A saved copy doesn't count, because cities move their sites. Use Texas or national sources, never another roofer's site or another state's local office. Then add it to `.claude/outside_links.json` with the date. Reopen the whole list every three months, city permit pages first, because permit rules change too.
 
 Write "KOG" or "we," not the owner's name, except on the About page.

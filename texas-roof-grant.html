@@ -10,6 +10,12 @@
 <meta property="og:description" content="Texas has no state grant for a stronger roof yet. Two bills filed for 2027 would start one. What they say, what happened to the $400 million plan, and the help you can get today.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/texas-roof-grant.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -262,7 +268,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -347,9 +353,9 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <ul>
 <li><a href="https://capitol.texas.gov/reports/Report.aspx?LegSess=90R&amp;ID=housefiled">Texas Legislature Online: Filed House Bills, 90th Legislature (titles and filing dates for HB 1355, HB 1407 and HB 1593)</a></li>
 <li><a href="https://billatlas.org/bill/HB1593">Texas Bill Atlas: House Bill 1593 as filed (Dec. 21, 2026)</a></li>
-<li><a href="https://thedailyscout.com/s/k5mAfOERPGA">The Daily Scout: Texas files HB 1355 wildfire retrofit program (Dec. 5, 2026)</a></li>
+<li><a href="https://capitol.texas.gov/tlodocs/90R/billtext/html/HB01355I.htm">Texas Legislature: House Bill 1355 (2027 session), as filed</a></li>
 <li><a href="https://texastribune.org/2026/11/09/texas-legislature-90th-session-bill-filing-begins">The Texas Tribune: Bill filing begins for the 2027 session (Nov. 9, 2026)</a></li>
-<li><a href="https://www.gregabbott.com/governor-abbott-deepens-his-commitment-to-a-more-affordable-texas-with-new-proposals/">Greg Abbott: Governor Abbott deepens his commitment to a more affordable Texas with new proposals (July 2026)</a></li>
+<li><a href="https://www.fox26houston.com/news/governor-abbott-announces-relief-texas-homeowners-face-skyrocketing-insurance-costs">FOX 26 Houston: The governor&#x27;s $400 million roof grant proposal (July 16, 2026)</a></li>
 <li><a href="https://capitol.texas.gov/tlodocs/89R/analysis/html/HB01576H.htm">Texas Legislature: House Bill 1576 (2025) bill analysis</a></li>
 <li><a href="https://members.insurancecouncil.org/ap/EmailViewer/r6mojlRL">Insurance Council of Texas: A look back at the 89th Texas Legislature</a></li>
 <li><a href="https://www.fhlb.com/community-programs/homeownership-and-homebuyer-programs/fhlb-dallas-fortified-fund">FHLB Dallas: FORTIFIED Fund</a></li>

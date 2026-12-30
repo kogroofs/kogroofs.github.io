@@ -10,6 +10,12 @@
 <meta property="og:description" content="Insurance companies want proof a building&#x27;s roof is cared for. KOG Roofing gives Dallas-Fort Worth building owners and property managers dated roof reports, fixes the roof items on an insurance inspection list, and documents the work.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/commercial-roof-insurance.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -255,7 +261,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -336,9 +342,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <li><a href="https://roughnotes.com/commercial-insurance-in-2026-stability-isnt-simplicity/">Rough Notes: Commercial insurance in 2026, stability isn&#x27;t simplicity (July 2026)</a></li>
 <li><a href="https://www.insurancejournal.com/magazines/mag-features/2026/09/07/883930.htm">Insurance Journal: ISO commercial property forms, including CP 10 36 roof surfacing limitations (Sept. 2026)</a></li>
 <li><a href="https://insurancexdate.com/insurance-forms/CP/CP-03-21/">CP 03 21 windstorm or hail percentage deductible, explained</a></li>
-<li><a href="https://assuredpartners.com/News-Insights/Blogs/real-estate/2024/Preparing-for-Insurance-Carrier-Inspections">AssuredPartners: Preparing for insurance carrier inspections</a></li>
 <li><a href="https://www.verisk.com/siteassets/media/downloads/underwriting/verisk-roof-underwriting-report.pdf">Verisk: Roof Underwriting Report for commercial properties</a></li>
-<li><a href="https://roofing.kingspan.com/knowledge-articles/fm-global-very-severe-hail-and-severe-hail-standards">Kingspan: FM Global Very Severe Hail and Severe Hail standards (zone expansion)</a></li>
+<li><a href="https://www.carlislesyntec.com/en/Resources/Media/Blog-Landing-Page/SpecTopics/2020/02/25/FMs-VSH-Testing-Very-Severe-Hail">Carlisle SynTec: FM&#x27;s Very Severe Hail testing and zone (2025 update, includes Texas)</a></li>
 <li><a href="https://rimkus.com/article/commercial-roof-inspection-findings/">Rimkus: What a commercial roof inspection may reveal</a></li>
 </ul>
 <p class="note">This is general information, not legal or insurance advice. Your policy, your agent, and your insurance company decide what&#x27;s required and what&#x27;s covered.</p>

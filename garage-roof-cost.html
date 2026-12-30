@@ -10,6 +10,12 @@
 <meta property="og:description" content="What a new roof costs on a detached garage in Dallas-Fort Worth, figured from KOG's posted prices, in shingles or metal, and why a shed gets priced after we look at it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/garage-roof-cost.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -262,7 +268,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -345,7 +351,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 <h2>Where this comes from</h2>
 <ul>
 <li><a href="roof-prices.html">KOG Roofing's posted prices</a>, and the same math as our roof cost calculator</li>
-<li><a href="https://www.siouxfalls.gov/files/assets/public/v/1/business-and-permits/ordinances/homeowner-construction/2c25023_homeowner_asphalt_shingles.pdf">Residential building code rules for asphalt shingles: slope and underlayment (PDF)</a></li>
+<li><a href="https://www.arlingtontx.gov/files/assets/city/v/2/planning-and-development-services/documents/permitting-amp-inspections/roofing-replacement-permits-inspections.pdf">City of Arlington, Texas: Re-roof rules for shingle slope and underlayment (PDF)</a></li>
 </ul>
 <p class="note">City rules in Texas can differ. We check yours before work starts.</p>
 </div>

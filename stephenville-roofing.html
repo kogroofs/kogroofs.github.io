@@ -10,6 +10,12 @@
 <meta property="og:description" content="Stephenville, TX roof repair and replacement. Radar picked up hail 1 inch or larger near Stephenville on 8 days since 2023. The April 26, 2023 storm, dairy barns, rentals near campus, and posted prices.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kogroofs.com/stephenville-roofing.html">
+<meta property="og:site_name" content="KOG Roofing">
+<meta property="og:image" content="https://kogroofs.com/img/kog-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KOG Roofing, Dallas-Fort Worth. Repairs, new roofs, storm damage. (817) 550-2339">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -313,7 +319,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
     var age = (Date.now() - d.getTime()) / 864e5;
     if (age > 10 || age < -1 || !s.towns || !s.towns.length) return;
     var t = s.towns.map(function (x) { return String(x).replace(/[<>&"]/g, ""); });
-    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + " more towns" : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
+    var list = t.length === 1 ? t[0] : t.slice(0, -1).join(", ") + (s.more ? ", " + t[t.length - 1] + " and " + s.more + (s.more === 1 ? " more town" : " more towns") : (t.length > 2 ? "," : "") + " and " + t[t.length - 1]);
     var day = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
     var here = /hail-check\.html$/.test(location.pathname);
     el.innerHTML = '<div class="wrap"><p><strong>Hail alert</strong>Hail up to <b>' + (Math.round(s.max * 100) / 100) +
@@ -393,9 +399,9 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   <h2>Where this comes from</h2>
   <ul class="note">
   <li><a href="https://www.ncei.noaa.gov/products/severe-weather-data-inventory">NOAA National Centers for Environmental Information: Severe Weather Data Inventory (radar hail signatures)</a></li>
-<li><a href="https://stephenvilletx.gov/node/5671">City of Stephenville: City permit procedures</a></li>
+<li><a href="https://www.stephenvilletx.gov/195/Permitting">City of Stephenville: City permit procedures</a></li>
 <li><a href="https://atlas.thc.texas.gov/Details/5143001494">Texas Historical Commission Atlas: Erath County Courthouse marker (1854 founding, 1856 county seat)</a></li>
-<li><a href="https://www.stephenvilletx.gov/node/21391">City of Stephenville: John Tarleton</a></li>
+<li><a href="https://www.stephenvilletx.gov/284/John-Tarleton">City of Stephenville: John Tarleton</a></li>
 <li><a href="https://www.theclio.com/entry/23698">Clio: Tarleton State University history (largest employer)</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Stephenville,_Texas">Wikipedia: Stephenville, Texas (2020 census, Texas A&amp;M System)</a></li>
 <li><a href="https://www.beneaththesurfacenews.com/post/50-years-and-counting-a-look-back-at-moo-la-s-storied-history-and-continued-legacy-in-erath-county">Beneath the Surface News: 50 years of Moo-La</a></li>
